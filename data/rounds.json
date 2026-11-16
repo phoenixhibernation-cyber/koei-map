@@ -197,7 +197,7 @@
    "kind": "先着順・公社窓口で申込",
    "anytime": false,
    "url": "https://www.yokohama-kousya.or.jp/municipal/about.php",
-   "note": "定期募集で応募がなかった住宅を先着順で受付（公社窓口のみ）。住戸一覧は公式ページのPDF（毎週水曜更新）で確認。現在、単身向住戸なし",
+   "note": "定期募集で応募がなかった住宅を先着順で受付（公社窓口のみ）。住戸一覧は公式ページのPDF（毎週水曜更新）で確認。11月追加分",
    "apply_from": "2026-08-27",
    "apply_to": "2026-12-28"
   },
@@ -245,6 +245,26 @@
    "note": ""
   },
   {
+   "id": "kanagawa-2026-11",
+   "operator": "kanagawa",
+   "label": "神奈川県営住宅 2026年11月定期募集",
+   "kind": "抽選・郵送申込",
+   "url": "https://www.pref.kanagawa.jp/docs/h5z/cnt/f6022/p28450.html",
+   "note": "年2回（5月・11月）。募集のしおりは配布期間中に県政情報センター・市区町役場等で配布",
+   "apply_from": "2026-11-13",
+   "apply_to": "2026-12-01"
+  },
+  {
+   "id": "chibacity-2026-11r",
+   "operator": "chibacity",
+   "label": "千葉市営住宅 11月再募集（第3期再）",
+   "kind": "抽選",
+   "url": "https://www.cjkk.or.jp/shiei/shiei/result/",
+   "note": "年4回の定期（1〜10日）と再募集（15〜24日）。公式の予定表より",
+   "apply_from": "2026-11-15",
+   "apply_to": "2026-11-24"
+  },
+  {
    "id": "ur-anytime",
    "operator": "ur",
    "label": "UR賃貸住宅 空き部屋（1都3県）",
@@ -279,26 +299,6 @@
    "anytime": true,
    "url": "https://www.city.kawasaki.jp/500/page/0000191069.html",
    "note": "定期募集で応募がなかった住戸。一覧は毎週火曜に更新"
-  },
-  {
-   "id": "kanagawa-2026-11",
-   "operator": "kanagawa",
-   "label": "神奈川県営住宅 2026年11月定期募集",
-   "kind": "抽選・郵送申込",
-   "url": "https://www.pref.kanagawa.jp/docs/h5z/cnt/f6022/p28450.html",
-   "note": "年2回（5月・11月）。募集のしおりは配布期間中に県政情報センター・市区町役場等で配布",
-   "apply_from": "2026-11-13",
-   "apply_to": "2026-12-01"
-  },
-  {
-   "id": "chibacity-2026-11r",
-   "operator": "chibacity",
-   "label": "千葉市営住宅 11月再募集（第3期再）",
-   "kind": "抽選",
-   "url": "https://www.cjkk.or.jp/shiei/shiei/result/",
-   "note": "年4回の定期（1〜10日）と再募集（15〜24日）。公式の予定表より",
-   "apply_from": "2026-11-15",
-   "apply_to": "2026-11-24"
   },
   {
    "id": "chibacity-2027-01",
