@@ -224,27 +224,6 @@
    "apply_to": "2027-03-31"
   },
   {
-   "id": "sagamihara-2026-11",
-   "operator": "sagamihara",
-   "label": "相模原市営住宅 11月定期募集",
-   "kind": "公開抽選・郵送申込",
-   "apply_from": "2026-11-02",
-   "apply_to": "2026-11-16",
-   "url": "https://www.city.sagamihara.kanagawa.jp/kurashi/1026489/sumai/1026509/1007952.html",
-   "note": "年2回（5月・11月）"
-  },
-  {
-   "id": "toei-2026-11",
-   "operator": "toei",
-   "label": "都営住宅 2026年11月 定期募集",
-   "kind": "抽せん方式（家族向・単身者向等）",
-   "apply_from": "2026-11-02",
-   "apply_to": "2026-11-17",
-   "units": 3802,
-   "url": "https://www.to-kousya.or.jp/kouei/toeibosyu/teiki_2026_11.html",
-   "note": ""
-  },
-  {
    "id": "kanagawa-2026-11",
    "operator": "kanagawa",
    "label": "神奈川県営住宅 2026年11月定期募集",
