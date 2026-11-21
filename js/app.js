@@ -6,7 +6,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const yen = (n) => (n == null ? "—" : n.toLocaleString("ja-JP"));
   const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
-  const VERSION = "2026-11-14b";   // 画面の「このサービスについて」に出す版。index.html の ?v= も同じにする
+  const VERSION = "2026-11-21d";   // 画面の「このサービスについて」に出す版。index.html の ?v= も同じにする
   console.log("カチトリ住まい", VERSION);
   const PAGE = 50;
   const DESKTOP = window.matchMedia("(min-width: 900px)");
@@ -186,7 +186,7 @@
   }
 
   /* ---------------- データ ---------------- */
-  let SITE = { line_url: "" };
+  let SITE = {};
   let AFF = null;   // 提携先の候補と優先順位（data/partners.json。「aff」の名前は広告ブロッカーに消されるので使わない）。読めなくても画面は出す
   fetch("data/partners.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((j) => { AFF = j; }).catch(() => {});
   // その種類のカードに出す提携先：提携中（active）で広告リンクがあるもののうち、点数が一番高いもの
@@ -253,7 +253,7 @@
       r._opLabel = OPS[r.operator]?.label || r.operator;
       if (r.city) CITY_PREF.set(r.city, r.pref);
     });
-    buildAbout(); setupLine();
+    buildAbout();
     const params = new URLSearchParams(location.search);
     NOSAVE = params.has("e2e");
     if (params.get("round") && roundById.has(params.get("round"))) { F.round = params.get("round"); F.now = false; }
@@ -445,7 +445,7 @@
     if (t === "filter") { if (!$("popover").hidden) { closePopover(); apply(); } else openFilter(); return; }
     if (!$("popover").hidden) { closePopover(); apply(); }
     if (t === "map") { closePages(); setTab("map"); return; }
-    openPage(t === "cal" ? "pageCal" : "pageNotify");
+    if (t === "cal") openPage("pageCal");
   });
 
   function renderAreaBody(b) {
@@ -562,15 +562,8 @@
         ${affCard("rent", "#", "家賃の安い賃貸", `${r.city}の近くで探す`)}
       </div>
       <p class="hint">「PR」の枠は広告です。リンク先で申し込みがあると、このサービスに紹介料が入ることがあります。</p>`;
-    // この団地だけを見張る（LINEに「見張る 都道府県 団地名」を送る画面が開く。送ると、この団地が募集に入った日と締切3日前に届く）
-    $("detailBody").querySelector(".round-box")?.insertAdjacentHTML("afterend", `<div class="line-cta slim watch"><span><b>LINE</b>でこの団地だけを見張る<small>募集に入った日と締切3日前に届きます</small></span><a class="line-btn" data-watch href="#">見張る</a></div>`);
-    $("detailBody").querySelector(".watch")?.insertAdjacentHTML("afterend", `<button type="button" class="guide-cta" data-guide="${esc(r.operator)}"><span><b>申し込みの準備ガイド</b><small>必要なものと申し込み先（公式ページ）を案内します</small></span><i>›</i></button>`);
-    setupLine();
-    const wb = $("detailBody").querySelector("[data-watch]");
-    if (wb) {
-      if (SITE.line_id) { wb.href = `https://line.me/R/oaMessage/${encodeURIComponent(SITE.line_id)}/?${encodeURIComponent(`見張る ${r.pref} ${r.name}`)}`; wb.target = "_blank"; wb.rel = "noopener"; wb.addEventListener("click", () => track("line_click", { place: "watch", listing_id: r.id, operator: r._opLabel })); }
-      else wb.addEventListener("click", (e) => { e.preventDefault(); toast(SITE.line_note || "LINE公式アカウントは準備中です"); });
-    }
+
+    $("detailBody").querySelector(".round-box")?.insertAdjacentHTML("afterend", `<button type="button" class="guide-cta" data-guide="${esc(r.operator)}"><span><b>申し込みの準備ガイド</b><small>必要なものと申し込み先（公式ページ）を案内します</small></span><i>›</i></button>`);
     $("detailFoot").innerHTML = `
       <div class="btn-row">
         <a class="btn ghost gmap" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="currentColor"/></svg>Googleマップ</a>
@@ -612,9 +605,7 @@
         ${g.guide_url && g.guide_url !== g.docs_url ? link(g.guide_url, "募集案内（しおり）", "申し込む前に一度読んでおくもの（公式）") : ""}
         ${link(g.apply_url || op.url, "申し込みはこちら", "公式の受付ページへ", "main")}
       </div>
-      <div class="line-cta slim"><span><b>LINE</b>で締切3日前に知らせる</span><a class="line-btn" data-line href="#">友だち追加</a></div>
       <p class="g-src">リンク先は${checked ? ` ${esc(fmtDate(checked))} に` : ""}確かめた公式のページです。開けないときや内容が変わっているときは、${esc(name)}の公式ページから探してください。</p>`;
-    setupLine();
   }
   // 提携カード：上に絵（img/cards/<種類>.webp。パスやクラス名に aff を入れない（広告ブロッカーの一般規則で display:none にされ、絵が消える。2026-11-14 判明）。site.json の aff_img に載っている種類だけ。無ければ色の帯だけ）、下に名前と一言
   function affCard(kind, href, title, sub, real) {
@@ -689,17 +680,9 @@
   $("detailClose").addEventListener("click", closeDetail);
   map.on("click", () => { if (!$("detail").hidden) closeDetail(); });
 
-  // 公式ページから戻ってきたら、1回だけ通知登録を勧める
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "visible") return;
-    if (!store.get("visitedOfficial") || store.get("nudged") || store.get("subscribed")) return;
-    store.set("nudged", true); $("nudge").hidden = false;
-  });
-  $("nudgeYes").addEventListener("click", () => { $("nudge").hidden = true; openPage("pageNotify"); });
-  $("nudgeNo").addEventListener("click", () => { $("nudge").hidden = true; });
 
   /* ---------------- ページ（S5・S6・S7） ---------------- */
-  function openPage(id) { closePopover(); closePages(); setTab(id === "pageCal" ? "cal" : id === "pageNotify" ? "notify" : ""); if (id === "pageCal") renderCal(); if (id === "pageAbout") renderUseLog(); $(id).hidden = false; $(id).querySelector(".page-body").scrollTop = 0; }
+  function openPage(id) { closePopover(); closePages(); setTab(id === "pageCal" ? "cal" : ""); if (id === "pageCal") renderCal(); $(id).hidden = false; $(id).querySelector(".page-body").scrollTop = 0; }
   function closePages() { document.querySelectorAll(".page").forEach((p) => (p.hidden = true)); if ($("popover").hidden) setTab("map"); }
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closePages));
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => openPage(b.dataset.open)));
@@ -810,10 +793,8 @@
     // 凡例は運営元の色を使わない（灰色）。色は運営元ごと、形が状態
     h += `<div class="legend" style="--op:#4a5563"><span><i class="open">11</i>受付中</span><span><i class="fix">11</i>申込期間が確定</span><span><i class="exp">11</i>例年の時期（見込み）</span><span><i class="any">11</i>いつでも申し込める</span><span><i class="now">11</i>今月</span><span><i>11</i>募集なし</span></div>
       <p class="cal-note">ブロックの色は運営元ごと（名前の左の●と同じ色）。色のついた月を押すと、申込期間や抽せん日が見られます。${curM > 1 ? `左の1〜${curM - 1}月は来年（${curY + 1}年）の予定です。` : ""}${DATA_DATE ? `データは月・木の朝に自動更新（最終 ${DATA_DATE}）。` : ""}</p>
-      <div class="line-cta"><span><b>LINE</b>で「募集が始まった」「締切3日前」を受け取る。見逃しゼロに</span><a class="line-btn" data-line href="#">友だち追加</a></div>
-      <button type="button" class="btn ghost" id="calNotify" style="width:100%;margin-top:10px">お知らせの受け取り方を見る</button>`;
+`;
     $("calBody").innerHTML = h;
-    setupLine();
     $("calPref").addEventListener("change", (e) => { CAL.pref = e.target.value; CAL.sel = null; renderCal(); });
     $("calBody").querySelectorAll(".cal-ops input[data-op]").forEach((c) => c.addEventListener("change", () => { c.checked ? CAL.hide.delete(c.dataset.op) : CAL.hide.add(c.dataset.op); CAL.sel = null; renderCal(); }));
     const allChk = $("calBody").querySelector(".cal-ops input[data-all]");
@@ -826,7 +807,6 @@
     }));
     $("calBody").querySelectorAll(".cal-pop-x").forEach((b) => b.addEventListener("click", () => { CAL.sel = null; const top = $("calBody").scrollTop; renderCal(); $("calBody").scrollTop = top; }));
     $("calBody").querySelectorAll("[data-round]").forEach((b) => b.addEventListener("click", () => { F.round = b.dataset.round; F.now = false; closePages(); apply(); if (!DESKTOP.matches) drawer.classList.add("open"); }));
-    $("calNotify").addEventListener("click", () => openPage("pageNotify"));
     $("calBody").querySelectorAll("[data-guide]").forEach((b) => b.addEventListener("click", () => openGuide(b.dataset.guide)));
   }
   // 1つの募集（確定・例年・いつでも）の説明と、地図で見る／公式ページ
@@ -850,36 +830,7 @@
     return `<div class="ev${acts ? "" : " quiet"}"><div class="row"><b>${esc(title)}</b>${badge}</div><div class="sub">${esc(sub)}${r?.note && e.kind !== "exp" ? `<br>${esc(r.note)}` : ""}</div>${bar}${acts ? `<div class="acts">${acts}</div>` : ""}</div>`;
   }
 
-  // S6 通知登録（試作：まだ送信しない。登録内容は端末に保存するだけ）
-  $("areaChips").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (!c) return; c.classList.toggle("on"); c.setAttribute("aria-pressed", c.classList.contains("on")); });
-  const chosenPrefs = () => [...document.querySelectorAll("#areaChips .chip.on")].map((c) => c.dataset.pref);
-  function setupLine() {
-    const url = SITE.line_url || "";
-    document.querySelectorAll("[data-line]").forEach((a) => {
-      if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; a.addEventListener("click", () => { store.set("subscribed", true); track("line_click", { place: a.closest(".page")?.id || (a.closest(".detail") ? "detail" : a.className.split(" ")[0]) }); }); }
-      else a.addEventListener("click", (e) => { e.preventDefault(); toast(SITE.line_note || "LINE公式アカウントは準備中です"); });
-    });
-    $("lineNote").textContent = url ? "友だち追加すると、すぐに都県を選ぶボタンが届きます。" : (SITE.line_note || "");
-  }
-  $("mailForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const list = store.get("subs") || []; list.push({ mail: $("mail").value, prefs: chosenPrefs(), at: new Date().toISOString() }); store.set("subs", list); store.set("subscribed", true);
-    $("mail").value = ""; toast(`登録しました（${chosenPrefs().map((p) => p.replace(/[都県]$/, "")).join("・") || "地域なし"}）`);
-    $("notifyProto").textContent = "試作版のため、まだお知らせは届きません。登録内容はこの端末にだけ保存しています。";
-  });
-  $("notifyProto").textContent = "試作版：登録の仕組みを確かめる段階です。まだお知らせは届きません。";
-
-  // 05 価値検証：使った日と一言メモを端末に残す（送信はしない）
-  const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-  (function logUse() { const log = store.get("useLog") || {}; if (!log[todayKey()]) { log[todayKey()] = { memo: "" }; store.set("useLog", log); } })();
-  function renderUseLog() {
-    const log = store.get("useLog") || {}; const days = Object.keys(log).sort();
-    $("useLog").innerHTML = `使った日：${days.length}日` + (days.length ? "<br>" + days.map((d) => `${esc(d)}${log[d].memo ? `：${esc(log[d].memo)}` : ""}`).join("<br>") : "");
-  }
-  $("memoForm").addEventListener("submit", (e) => { e.preventDefault(); const log = store.get("useLog") || {}; log[todayKey()] = { memo: $("memo").value.trim() }; store.set("useLog", log); $("memo").value = ""; renderUseLog(); toast("メモを残しました"); });
-
   function buildAbout() {
-    renderUseLog();
     if ($("ver")) $("ver").textContent = VERSION;
     if ($("dataDate")) $("dataDate").textContent = DATA_DATE || "—";
     $("aboutSources").innerHTML = Object.values(OPS).map((o) => `<li><a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">${esc(o.long)}</a></li>`).join("");

@@ -61,25 +61,14 @@ with sync_playwright() as p:
     check("ガイドを閉じると詳細に戻る", pg.is_visible("#detail") and not pg.is_visible("#pageGuide"))
     pg.click("#detailClose"); pg.wait_for_timeout(300)
 
-    # 公式から戻った体で、1回だけの案内
-    pg.evaluate("localStorage.setItem('smiley:visitedOfficial', '1'); document.dispatchEvent(new Event('visibilitychange'))")
-    pg.wait_for_timeout(200)
-    check("戻ったときの案内が1回出る", pg.is_visible("#nudge"))
-    pg.screenshot(path=OUT / "05_nudge.png")
-    pg.click("#nudgeYes"); pg.wait_for_timeout(300)
-    check("通知登録ページが開く", pg.is_visible("#pageNotify"))
-    check("お知らせページに2種類の受け取り方と使い方がある", "団地ごと" in pg.inner_text("#pageNotify") and "見張る" in pg.inner_text("#pageNotify"))
-    check("LINEの友だち追加ボタンがある", pg.is_visible("#btnLine"))
-    pass  # 押すと新しいタブでLINEが開くので、テストでは押さない
-    check("LINEの友だち追加リンクが入っている", "line.me" in (pg.get_attribute("#btnLine", "href") or ""))
-    pg.screenshot(path=OUT / "06_notify.png")
-    pg.click("#pageNotify [data-close]")
+    # 2026-11-21 下書き：LINE のお知らせ・戻ったときの案内・見張るを外した
+    check("LINE・お知らせの部品が無い", pg.locator("#pageNotify, #nudge, [data-line], [data-watch], .line-cta, .line-strip").count() == 0)
 
     # カレンダー → 地図で見る
     pg.click('#bbar [data-tab=cal]'); pg.wait_for_timeout(300)
     check("カレンダーに今募集中がある", "あと" in pg.inner_text("#calBody"))
     check("カレンダーに「終わった」がない", "終わった" not in pg.inner_text("#calBody"))
-    check("カレンダーにLINEの導線がある", pg.is_visible("#calBody .line-cta"))
+    check("カレンダーにLINEの導線が無い", pg.locator("#calBody .line-cta").count() == 0)
     pg.screenshot(path=OUT / "07_calendar.png")
     check("カレンダーが月のブロックで、横にはみ出さない", pg.locator("#calBody .blk").count() >= 12 and pg.evaluate("document.getElementById('calBody').scrollWidth <= document.getElementById('calBody').clientWidth"))
     check("最初は月の中身（申込期間など）が畳まれている", pg.locator("#calBody .cal-pop").count() == 0)
@@ -107,7 +96,7 @@ with sync_playwright() as p:
     pg.fill("#q", "勝どき"); pg.wait_for_timeout(500)
     check("検索で絞れる", "勝どき" in pg.inner_text("#list"))
     check("募集中のスイッチが無い", pg.locator('[data-chip="now"]').count() == 0)
-    check("下のバーに4つ（地図・絞り込み・カレンダー・お知らせ）", pg.locator("#bbar [data-tab]").count() == 4 and pg.is_visible("#bbar"))
+    check("下のバーに3つ（地図・絞り込み・カレンダー）", pg.locator("#bbar [data-tab]").count() == 3 and pg.is_visible("#bbar"))
     pg.screenshot(path=OUT / "08_search.png")
 
     # パソコン幅

@@ -105,7 +105,8 @@ def cards_block(city: str) -> str:
 
 
 def line_block() -> str:
-    return '<div class="line-cta article"><span><b>LINE</b>で「募集が始まった」「締切3日前」を受け取る</span><a class="line-btn" data-line href="#">友だち追加</a></div>'
+    # 2026-11-21 下書き：LINE の友だち追加をやめ、次の募集の時期の案内に置きかえた（本人「LINE はトゥーマッチ」）
+    return '<p class="hint next-round">都営住宅の次の定期募集は、例年どおりなら2月上旬ごろです（日付は東京都の発表待ち）。始まる時期は<a href="/">地図</a>の「カレンダー」で確かめられます。</p>'
 
 
 def sources_block(official_urls: list[str], data_date: str, round_label: str) -> str:

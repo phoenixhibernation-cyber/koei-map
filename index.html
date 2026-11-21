@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23234e8c'/%3E%3Cpath d='M16 7l-9 7.5V25h6.5v-6h5v6H25V14.5z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
-<link rel="stylesheet" href="css/app.css?v=20261114b">
+<link rel="stylesheet" href="css/app.css?v=20261121d">
 </head>
 <body>
 
@@ -52,11 +52,11 @@
         </select>
       </label>
     </div>
-    <a class="line-strip" data-line href="#"><b>LINE</b>で「募集が始まった」を受け取る<span>›</span></a>
     <ol class="list" id="list"></ol>
     <button type="button" class="more" id="more" hidden>さらに表示</button>
     <p class="empty" id="empty" hidden>条件に合う住まいがありません。条件をゆるめてみてください。</p>
     <a class="about-link read-link" href="guide/toei-moushikomi.html">読みもの：都営住宅の申し込み方（はじめての人向け）</a>
+    <a class="about-link read-link" href="bairitsu/">読みもの：都営住宅の前回の倍率（区・市ごと）</a>
     <button type="button" class="about-link" data-open="pageAbout">このサービスについて</button>
   </section>
 
@@ -88,38 +88,6 @@
     <div class="page-body guide" id="guideBody"></div>
   </section>
 
-  <!-- S6: 通知登録 -->
-  <section class="page" id="pageNotify" hidden aria-label="お知らせを受け取る">
-    <header><button type="button" class="back" data-close aria-label="戻る">←</button><h2>お知らせを受け取る</h2></header>
-    <div class="page-body">
-      <h3 class="h">LINEで受け取れるお知らせは2種類</h3>
-      <ol class="three">
-        <li><b>① 都県ごと</b><span>選んだ都県の都営・県営・市営の「募集が始まった日」と「締切の3日前」</span></li>
-        <li><b>② 団地ごと</b><span>気になる団地が「募集に入った日」と「締切の3日前」</span></li>
-      </ol>
-      <p class="label">使い方</p>
-      <ol class="three steps">
-        <li><b>1</b><span>下の緑のボタンで友だち追加</span></li>
-        <li><b>2</b><span>LINEに「東京・神奈川・埼玉・千葉・すべて」のボタンが届くので、知りたい都県を押す（①）</span></li>
-        <li><b>3</b><span>地図で団地を開き、「LINEでこの団地だけを見張る → 見張る」を押す。LINEに文が入るので、そのまま送る（②）</span></li>
-      </ol>
-      <div class="area-chips" id="areaChips" hidden>
-        <button type="button" class="chip on" data-pref="東京都" aria-pressed="true">東京</button>
-        <button type="button" class="chip" data-pref="神奈川県" aria-pressed="false">神奈川</button>
-        <button type="button" class="chip" data-pref="埼玉県" aria-pressed="false">埼玉</button>
-        <button type="button" class="chip" data-pref="千葉県" aria-pressed="false">千葉</button>
-      </div>
-      <a class="btn line" id="btnLine" data-line href="#" rel="noopener">LINEで受け取る（友だち追加）</a>
-      <p class="note" id="lineNote"></p>
-      <p class="note">名前や住所は聞きません。やめるときはLINEで「停止」と送るか、ブロックしてください。メールでのお知らせは準備中です。</p>
-      <form class="mail" id="mailForm" hidden>
-        <input type="email" id="mail" placeholder="メールアドレス" autocomplete="email" inputmode="email">
-        <button type="submit" class="btn ghost">メールで受け取る</button>
-      </form>
-      <p class="proto" id="notifyProto" hidden></p>
-    </div>
-  </section>
-
   <section class="page" id="pageLoc" hidden aria-label="現在地を使うには">
     <header><button type="button" class="back" data-close aria-label="戻る">←</button><h2>現在地を使うには</h2></header>
     <div class="page-body">
@@ -145,24 +113,14 @@
       <p>カチトリ（<a href="https://kachitori.com/" target="_blank" rel="noopener">カチトリの履歴書</a>と同じ運営です）</p>
       <p><a href="https://kachitori.com/company" target="_blank" rel="noopener">運営者情報</a>　<a href="https://kachitori.com/privacypolicy" target="_blank" rel="noopener">プライバシーポリシー</a>　<a href="https://kachitori.com/contact" target="_blank" rel="noopener">お問い合わせ</a></p>
       <p class="note">版 <span id="ver"></span>（古い画面が出るときは、ページを再読み込みしてください）</p>
-      <h3>使った記録（試作の確認用・この端末だけ）</h3>
-      <p id="useLog" class="note"></p>
-      <form id="memoForm" class="mail"><input id="memo" placeholder="今日の一言メモ（任意）" maxlength="80"><button type="submit" class="btn ghost small">残す</button></form>
     </div>
   </section>
 
-  <!-- 公式から戻ったときの1回だけの案内 -->
-  <div class="nudge" id="nudge" hidden>
-    <p>次の募集を見逃したくないですか？</p>
-    <div class="nudge-btns"><button type="button" class="btn small" id="nudgeYes">お知らせを受け取る</button><button type="button" class="btn ghost small" id="nudgeNo">今はいい</button></div>
-  </div>
-
-  <!-- 下の固定バー（案D） -->
+  <!-- 下の固定バー（案D。2026-11-21 下書き：お知らせ（LINE）を外して3つ） -->
   <nav class="bbar" id="bbar" aria-label="メニュー">
     <button type="button" data-tab="map" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v13.5M15 6.5V20" stroke="currentColor" stroke-width="2"/></svg>地図</button>
     <button type="button" data-tab="filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>絞り込み<span class="bdg" id="filterN" hidden></span></button>
     <button type="button" data-tab="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="6.5" y="12.5" width="3" height="3" rx=".6" fill="currentColor"/><rect x="10.5" y="12.5" width="3" height="3" rx=".6" fill="currentColor"/><rect x="14.5" y="12.5" width="3" height="3" rx=".6" fill="currentColor"/><rect x="6.5" y="16.5" width="3" height="3" rx=".6" fill="currentColor"/></svg>カレンダー</button>
-    <button type="button" data-tab="notify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 004 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>お知らせ</button>
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -170,6 +128,6 @@
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/markercluster/leaflet.markercluster.js"></script>
-<script src="js/app.js?v=20261114b"></script>
+<script src="js/app.js?v=20261121d"></script>
 </body>
 </html>
