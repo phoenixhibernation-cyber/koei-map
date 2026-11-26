@@ -234,16 +234,6 @@
    "apply_to": "2026-12-01"
   },
   {
-   "id": "chibacity-2026-11r",
-   "operator": "chibacity",
-   "label": "千葉市営住宅 11月再募集（第3期再）",
-   "kind": "抽選",
-   "url": "https://www.cjkk.or.jp/shiei/shiei/result/",
-   "note": "年4回の定期（1〜10日）と再募集（15〜24日）。公式の予定表より",
-   "apply_from": "2026-11-15",
-   "apply_to": "2026-11-24"
-  },
-  {
    "id": "ur-anytime",
    "operator": "ur",
    "label": "UR賃貸住宅 空き部屋（1都3県）",
@@ -299,6 +289,16 @@
    "url": "http://www.chiba-kousya.or.jp/jutak/akitop.html",
    "note": "令和8年度の募集日程表より。申込は郵送（期間内の消印）。一覧表は募集期間中に団地一覧ページでPDF公開。案内配布 12/22以降。入居時期 3月17日",
    "lottery": "2027-01-29"
+  },
+  {
+   "id": "chibacity-2027-02r",
+   "operator": "chibacity",
+   "label": "千葉市営住宅 2月再募集（第4期再）",
+   "kind": "抽選",
+   "url": "https://www.cjkk.or.jp/shiei/shiei/result/",
+   "note": "年4回の定期（1〜10日）と再募集（15〜24日）。公式の予定表より",
+   "apply_from": "2027-02-15",
+   "apply_to": "2027-02-24"
   },
   {
    "id": "saitamacity-2026-12",
