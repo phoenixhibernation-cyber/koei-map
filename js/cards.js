@@ -4,6 +4,8 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const track = (name, params) => { try { window.gtag?.("event", name, params); } catch (e) { /* 計測は本体の動きを止めない */ } };
   const PAGE = location.pathname;
+  // 倍率ページの「落ちたときの次の一手」（カチトリの履歴書へ）。データの読み込みを待たずに付ける。area＝どの市区のページか
+  document.querySelectorAll("a[data-consult]").forEach((a) => a.addEventListener("click", () => track("job_consult_click", { area: a.dataset.consult, page: PAGE })));
   // 種類ごとの標準の見出し（提携先が決まっていれば提携先の名前と一言に差し替わる）
   const UR_PREF = { "東京都": "tokyo", "神奈川県": "kanagawa", "埼玉県": "saitama", "千葉県": "chiba" };
   const DEFAULTS = (pref, city) => ({
