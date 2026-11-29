@@ -76,3 +76,10 @@ table.tbl tr.me td { background: var(--accent-soft); }
   .map-cta .btn { flex: 1; }
 }
 table.tbl small.sub { display: block; color: var(--ink-3); font-size: 12px; line-height: 1.5; margin-top: 2px; }
+table.tbl a { color: var(--accent); }
+.faq { margin: 0 0 20px; }
+@media (max-width: 480px) {
+  table.tbl th, table.tbl td { padding: 8px 5px; }
+  table.tbl td.wrap:first-child { min-width: 6.5em; }
+  .ratio-pill { min-width: 0; padding: 2px 6px; }
+}

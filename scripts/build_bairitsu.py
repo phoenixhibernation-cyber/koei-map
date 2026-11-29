@@ -24,7 +24,7 @@ MIN_ROWS = 5          # 区市ページを作る最少件数（少なすぎる�
 TOP_N = 20            # 都内全体の「低い団地」「高い団地」の件数
 GA_ID = "G-RQX3SMF3CR"
 SNAP = ROOT / "data" / "bairitsu_rows.json"
-SNAP_KEEP = ["name", "city", "category", "layout", "area_text", "rent_min", "units", "ratio_prev", "official_url", "round_id"]
+SNAP_KEEP = ["name", "city", "category", "persons", "layout", "area_text", "rent_min", "units", "ratio_prev", "official_url", "round_id"]
 # 落選した人向けの「仕事の相談」の入口（カチトリの履歴書。行き先は履歴書の担当の指定 2026-11-29）
 JOB_URL = "https://kachitori.com/?utm_source=sumai&utm_medium=referral&utm_campaign=2027-02"
 
@@ -259,12 +259,13 @@ def build():
         trs = []
         for r in rs:
             sub = [x for x in [r["city"] if with_city else "", short_cat(r.get("category") or ""),
+                               ("入居 " + r["persons"]) if r.get("persons") else "",
                                (r.get("layout") or "") + ((" " + r["area_text"] + "㎡") if r.get("area_text") else ""),
                                f"家賃 ¥{yen(r.get('rent_min'))}〜"] if x]
             name = f'{esc(short_name(r["name"]))}<br><small class="sub">{esc("・".join(sub))}</small>'
             trs.append(f'<tr><td class="wrap">{name}</td><td class="num">{pill(r["ratio_prev"])}</td><td class="num">{r["units"] if r.get("units") is not None else "—"}</td></tr>')
         return f"""<div class="tbl-wrap"><table class="tbl">
-      <thead><tr><th>団地（区分・間取り・家賃）</th><th class="num">前回の倍率</th><th class="num">戸数</th></tr></thead>
+      <thead><tr><th>団地（区分・入居人数・間取り・家賃）</th><th class="num">前回の<br>倍率</th><th class="num">戸数</th></tr></thead>
       <tbody>{"".join(trs)}</tbody></table></div>"""
 
     def ld_json(title, desc_txt, path, data_date, official_urls):
@@ -429,8 +430,8 @@ def build():
 
     <h2>{esc(city)}の団地ごとの前回の倍率（低い順）</h2>
     {listing_table(rs)}
-    <p class="hint">家賃は一番安い額です（世帯の収入で変わります）。戸数は今回の募集戸数、倍率は前回の募集のものです。</p>
-    {reading_block(g["unit"][0])}
+    <p class="hint">家賃は下限の額です（世帯の収入で変わります）。戸数は{esc(round_label)}の募集戸数、倍率はその前の募集のものです。「入居 単身」は1人で申し込める住宅です。</p>
+    {reading_block(city[-1])}
     {g["extra"]}
     {faq}
     {cards_block(city, g["pref"])}
