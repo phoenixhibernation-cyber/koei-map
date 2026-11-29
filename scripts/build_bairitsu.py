@@ -15,7 +15,7 @@ listings.json に無いときは控えでページを作る（ページが消え
 データが更新されたら（月・木の自動更新のあと）このスクリプトを再実行する。
 """
 from __future__ import annotations
-import json, html, pathlib, statistics, datetime, re, glob
+import json, html, pathlib, statistics, datetime, re, glob, decimal
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "bairitsu"
@@ -72,7 +72,9 @@ esc = html.escape
 
 
 def fmt_ratio(v: float) -> str:
-    return f"{v:.1f}".rstrip("0").rstrip(".") if v != int(v) else f"{int(v)}"
+    # 小数1けたに四捨五入（2.25 → 2.3。float のまま丸めると 2.2 になるので Decimal で）
+    d = decimal.Decimal(str(v)).quantize(decimal.Decimal("0.1"), rounding=decimal.ROUND_HALF_UP)
+    return f"{int(d)}" if d == int(d) else f"{d}"
 
 
 def pill(v: float) -> str:
@@ -166,7 +168,7 @@ def job_block(area: str) -> str:
     return f"""
     <section class="next-step">
       <p class="next-step-h">落ちたときの次の一手</p>
-      <p>家賃を下げるだけでなく、収入を上げる道もあります。仕事探しも始めるなら、まずは履歴書から。</p>
+      <p>家賃を下げるのとあわせて、収入を上げるのも一つの手です。仕事探しも始めるなら、まずは履歴書から。</p>
       <a class="btn ghost" href="{esc(href)}" target="_blank" rel="noopener" data-consult="{esc(area)}">履歴書を無料で作る（スマホで完成）</a>
       <p class="hint">同じ運営の「カチトリの履歴書」に移ります。登録なしで始められ、できあがった画面に無料の転職の相談先が出ます。</p>
     </section>"""
@@ -183,7 +185,8 @@ def sources_block(g: dict, official_urls: list[str], data_date: str, round_label
     <section class="sources">
       <h2>出どころ</h2>
       <ul>{lis}
-        <li>倍率の数字は、上の募集の{esc(g["src_doc"])}に載っている各住宅の「{esc(g["src_term"])}」を、カチトリ住まいが読み取ったものです（データ {esc(data_date)} 時点）。読み取りの誤りが残っている場合があります。申し込む前に{esc(g["src_doc"])}の原本で確かめてください。</li>
+        <li>倍率は、{esc(g["src_doc"])}にある各住宅の「{esc(g["src_term"])}」を、カチトリ住まいが書き写したものです。データは {esc(data_date)} 時点です。</li>
+        <li>書き写しの誤りが残っている場合があります。申し込む前に、{esc(g["src_doc"])}の原本で数字を確かめてください。</li>
       </ul>
     </section>"""
 
@@ -193,8 +196,8 @@ def reading_block(unit: str = "区") -> str:
     <h2>倍率の読み方（3つだけ）</h2>
     <ol>
       <li><b>倍率＝申し込んだ人の数÷募集した戸数</b>。10倍なら、1戸に10人が申し込んだということです。1倍以下なら、申し込んだ人がほぼ全員当たった回です。</li>
-      <li><b>「前回」の数字です</b>。同じ団地でも、募集のたびに倍率は変わります。次の募集で同じになるとは限りません。過去の事実として見てください。</li>
-      <li><b>同じ{unit}でも団地で差が大きい</b>。{unit}の中央値だけで決めず、団地ごとの表を見てください。</li>
+      <li><b>「前回」の数字です</b>。同じ団地でも、募集のたびに倍率は変わります。次の募集を当てる数字ではありません。前回の結果として見てください。</li>
+      <li><b>同じ{unit}でも、団地によって差が大きいです</b>。{unit}の中央値（真ん中の値）だけで決めず、団地ごとの表を見てください。</li>
     </ol>"""
 
 
@@ -397,6 +400,17 @@ def build():
             desc_txt = f"{city}の{kind}の「前回の倍率」を団地ごとに一覧にしました（{round_label}の{g['src_doc']}より、{s['n']}件）。中央値{fmt_ratio(s['med'])}倍、最低{fmt_ratio(s['lo'])}倍〜最高{fmt_ratio(s['hi'])}倍。地図で{city}の今の募集にそのまま進めます。"
             path = f"{g['base']}{s['slug']}.html"
             ones = sum(1 for r in rs if r["ratio_prev"] <= 1)
+            lows = rs[:3]
+            lowest_txt = "、".join(f"{esc(short_name(r['name']))}（{esc(short_cat(r.get('category') or ''))}・{fmt_ratio(r['ratio_prev'])}倍）" for r in lows)
+            faq_next = ("都営住宅の定期募集は例年2月・5月・8月・11月ごろです。次の日付は東京都の発表を待ってください。始まる時期は地図の「カレンダー」で確かめられます。"
+                        if op == "toei" else "神奈川の県営住宅の定期募集は年2回（5月・11月）です。ほかに、原則先着順の常時募集もあります。")
+            faq = f"""
+    <h2>よくある問い</h2>
+    <div class="faq">
+      <details><summary>{esc(city)}で前回、倍率が低かった団地は？</summary><p>{lowest_txt}でした。団地ごとの表の上から順に、倍率が低い団地です。</p></details>
+      <details><summary>次の募集はいつ？</summary><p>{faq_next}</p></details>
+      <details><summary>この倍率で、次も当たりやすいと言える？</summary><p>言えません。倍率は前回の結果です。募集のたびに変わります。</p></details>
+    </div>"""
             under3 = sum(1 for r in rs if r["ratio_prev"] <= 3)
             crumb_up = '<a href="/bairitsu/">前回の倍率</a>' if op == "toei" else f'<a href="/bairitsu/">前回の倍率</a> › <a href="{g["base"]}">{esc(g["pref"])}</a>'
             h = head(title, desc_txt, path, f'<script type="application/ld+json">{ld_json(title, desc_txt, path, data_date, official_urls)}</script>\n')
@@ -405,8 +419,8 @@ def build():
     <h1>{esc(city)}の{kind} 前回の倍率｜団地ごとの一覧</h1>
     <p class="meta">データ {esc(data_date)} 時点 ／ 出どころ：{esc(round_label)}の{esc(g["src_doc"])}（ページ末尾）</p>
     <div class="lead">
-      <p>{esc(city)}の{kind}で、倍率の数字がある団地（住戸区分）は <b>{s['n']}件</b>。倍率の中央値は <b>{fmt_ratio(s['med'])}倍</b>（最低 {fmt_ratio(s['lo'])}倍 〜 最高 {fmt_ratio(s['hi'])}倍）。倍率の数字がある{len(stats)}の{esc(g["unit"])}の中で、中央値が低い方から <b>{rank}番目</b>です。</p>
-      <p>{s['n']}件のうち、1倍以下（申し込んだ人がほぼ当たった）は {ones}件、3倍以下は {under3}件でした。</p>
+      <p>{esc(city)}で前回いちばん倍率が低かったのは、{lowest_txt}です。{s['n']}件のうち {ones}件は1倍以下で、申し込んだ人がほぼ全員当たりました。3倍以下は {under3}件です。</p>
+      <p>倍率の数字がある団地（単身・一般世帯などの区分ごと）は <b>{s['n']}件</b>。倍率の中央値（低い順に並べた真ん中の値）は <b>{fmt_ratio(s['med'])}倍</b>で、{len(stats)}の{esc(g["unit"])}の中で低い方から <b>{rank}番目</b>です。</p>
     </div>
     <div class="map-cta">
       <a class="btn" href="/?city={esc(city)}">地図で{esc(city)}の今の募集を見る</a>
@@ -418,6 +432,7 @@ def build():
     <p class="hint">家賃は一番安い額です（世帯の収入で変わります）。戸数は今回の募集戸数、倍率は前回の募集のものです。</p>
     {reading_block(g["unit"][0])}
     {g["extra"]}
+    {faq}
     {cards_block(city, g["pref"])}
     {job_block(s["slug"] if op == "toei" else f"{op}-{s['slug']}")}
     {next_block(g)}
