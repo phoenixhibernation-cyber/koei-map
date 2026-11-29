@@ -60,10 +60,12 @@ ROMAJI_KANAGAWA = {
 
 # 運営元ごとの言い回しと置き場
 GROUPS = {
-    "toei": dict(pref="東京都", label="都営住宅", unit="区・市", src_org="東京都住宅供給公社", src_doc="募集案内", src_term="前回募集倍率",
-                 base="/bairitsu/", romaji=ROMAJI, next_note='都営住宅の次の定期募集は、例年どおりなら2月上旬ごろです（日付は東京都の発表待ち）。始まる時期は<a href="/">地図</a>の「カレンダー」で確かめられます。'),
-    "kanagawa": dict(pref="神奈川県", label="神奈川県営住宅", unit="市・区", src_org="神奈川県", src_doc="募集のしおり", src_term="前回募集時倍率",
-                     base="/bairitsu/kanagawa/", romaji=ROMAJI_KANAGAWA, next_note='神奈川県営住宅の定期募集は年2回（5月・11月）です。今の募集と次の時期は<a href="/">地図</a>の「カレンダー」で確かめられます。'),
+    "toei": dict(pref="東京都", label="都営住宅", body="都営住宅", unit="区・市", src_org="東京都住宅供給公社", src_doc="募集案内", src_term="前回募集倍率",
+                 base="/bairitsu/", romaji=ROMAJI, extra="", howto=("/guide/toei-moushikomi.html", "申し込み方（はじめての人向け）"), next_note='都営住宅の次の定期募集は、例年どおりなら2月上旬ごろです（日付は東京都の発表待ち）。始まる時期は<a href="/">地図</a>の「カレンダー」で確かめられます。'),
+    "kanagawa": dict(pref="神奈川県", label="神奈川県営住宅", body="神奈川の県営住宅", unit="市・区", src_org="神奈川県", src_doc="募集のしおり", src_term="前回募集時の倍率",
+                     base="/bairitsu/kanagawa/", romaji=ROMAJI_KANAGAWA, next_note='神奈川の県営住宅の定期募集は年2回（5月・11月）です。今の募集と次の時期は<a href="/">地図</a>の「カレンダー」で確かめられます。',
+                     extra='<div class="box"><b>抽選のほかに、先着順の募集もあります</b>神奈川の県営住宅には、定期募集の抽選とは別に「常時募集」があります。原則は先着順で、郵送で申し込みます。空いている住宅と受付の状況は<a href="https://www.pref.kanagawa.jp/docs/h5z/cnt/f6022/p28456.html" target="_blank" rel="noopener">県の常時募集のページ</a>で確かめてください。</div>',
+                     howto=("https://www.pref.kanagawa.jp/docs/h5z/cnt/f6022/index.html", "申し込み方（県の募集ページ）")),
 }
 
 esc = html.escape
@@ -181,7 +183,7 @@ def sources_block(g: dict, official_urls: list[str], data_date: str, round_label
     <section class="sources">
       <h2>出どころ</h2>
       <ul>{lis}
-        <li>倍率の数字は、上の募集の{esc(g["src_doc"])}に載っている各住宅の「{esc(g["src_term"])}」を、カチトリ住まいが読み取ったものです（データ {esc(data_date)} 時点）。読み取りの誤りがあるかもしれません。申し込む前に{esc(g["src_doc"])}の原本で確かめてください。</li>
+        <li>倍率の数字は、上の募集の{esc(g["src_doc"])}に載っている各住宅の「{esc(g["src_term"])}」を、カチトリ住まいが読み取ったものです（データ {esc(data_date)} 時点）。読み取りの誤りが残っている場合があります。申し込む前に{esc(g["src_doc"])}の原本で確かめてください。</li>
       </ul>
     </section>"""
 
@@ -191,7 +193,7 @@ def reading_block(unit: str = "区") -> str:
     <h2>倍率の読み方（3つだけ）</h2>
     <ol>
       <li><b>倍率＝申し込んだ人の数÷募集した戸数</b>。10倍なら、1戸に10人が申し込んだということです。1倍以下なら、申し込んだ人がほぼ全員当たった回です。</li>
-      <li><b>「前回」の数字です</b>。同じ団地でも、募集のたびに倍率は変わります。次の募集で同じになるとは限りません。予想ではなく、過去の事実として見てください。</li>
+      <li><b>「前回」の数字です</b>。同じ団地でも、募集のたびに倍率は変わります。次の募集で同じになるとは限りません。過去の事実として見てください。</li>
       <li><b>同じ{unit}でも団地で差が大きい</b>。{unit}の中央値だけで決めず、団地ごとの表を見てください。</li>
     </ol>"""
 
@@ -244,19 +246,22 @@ def build():
     def city_table(g, order, me=None):
         trs = []
         for s in order:
-            trs.append(f'<tr{" class=me" if s["city"] == me else ""}><td class="wrap">{city_link(g, s)}</td><td class="num">{s["n"]}</td><td class="num">{pill(s["med"])}</td><td class="num">{fmt_ratio(s["lo"])}倍</td><td class="num">{fmt_ratio(s["hi"])}倍</td></tr>')
+            trs.append(f'<tr{" class=me" if s["city"] == me else ""}><td class="wrap">{city_link(g, s)}</td><td class="num">{s["n"]}{"＊" if s["n"] <= 2 else ""}</td><td class="num">{pill(s["med"])}</td><td class="num">{fmt_ratio(s["lo"])}倍</td><td class="num">{fmt_ratio(s["hi"])}倍</td></tr>')
         return f"""<div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>{g["unit"]}</th><th class="num">件数</th><th class="num">倍率の中央値</th><th class="num">最低</th><th class="num">最高</th></tr></thead>
       <tbody>{"".join(trs)}</tbody></table></div>"""
 
     def listing_table(rs, with_city=False):
+        # スマホで倍率が切れないよう、団地｜前回の倍率｜戸数 の3列。区分・間取り・家賃は団地名の下に小さく
         trs = []
         for r in rs:
-            name = esc(short_name(r["name"])) + (f'<br><small style="color:var(--ink-3)">{esc(r["city"])}</small>' if with_city else "")
-            cat = esc(short_cat(r.get("category") or ""))
-            trs.append(f'<tr><td class="wrap">{name}</td><td class="wrap"><small>{cat}</small></td><td class="wrap">{esc(r.get("layout") or "—")}{(" " + esc(r["area_text"]) + "㎡") if r.get("area_text") else ""}</td><td class="num">¥{yen(r.get("rent_min"))}〜</td><td class="num">{r["units"] if r.get("units") is not None else "—"}</td><td class="num">{pill(r["ratio_prev"])}</td></tr>')
+            sub = [x for x in [r["city"] if with_city else "", short_cat(r.get("category") or ""),
+                               (r.get("layout") or "") + ((" " + r["area_text"] + "㎡") if r.get("area_text") else ""),
+                               f"家賃 ¥{yen(r.get('rent_min'))}〜"] if x]
+            name = f'{esc(short_name(r["name"]))}<br><small class="sub">{esc("・".join(sub))}</small>'
+            trs.append(f'<tr><td class="wrap">{name}</td><td class="num">{pill(r["ratio_prev"])}</td><td class="num">{r["units"] if r.get("units") is not None else "—"}</td></tr>')
         return f"""<div class="tbl-wrap"><table class="tbl">
-      <thead><tr><th>団地</th><th>区分</th><th>間取り・広さ</th><th class="num">家賃（月）</th><th class="num">戸数</th><th class="num">前回の倍率</th></tr></thead>
+      <thead><tr><th>団地（区分・間取り・家賃）</th><th class="num">前回の倍率</th><th class="num">戸数</th></tr></thead>
       <tbody>{"".join(trs)}</tbody></table></div>"""
 
     def ld_json(title, desc_txt, path, data_date, official_urls):
@@ -297,7 +302,7 @@ def build():
             g = X["g"]
             parts.append(f"""
     <h2>{esc(g["label"])}の倍率（{esc(g["pref"])}）</h2>
-    <p>{esc(g["pref"])}の{esc(g["label"])}も、{esc(g["unit"])}ごとに「前回の倍率」をまとめています（{len(X["rows"])}件・中央値 {fmt_ratio(X["med"])}倍）。</p>
+    <p>{esc(g["body"])}も、{esc(g["unit"])}ごとに「前回の倍率」をまとめています（{len(X["rows"])}件・中央値 {fmt_ratio(X["med"])}倍）。</p>
     {chip_row(X)}
     <div class="map-cta"><a class="btn ghost" href="{g["base"]}">{esc(g["label"])}の倍率の一覧を見る</a></div>""")
         return "".join(parts)
@@ -332,7 +337,7 @@ def build():
     <h1>{esc(h1)}</h1>
     <p class="meta">データ {esc(data_date)} 時点 ／ 出どころ：{esc(round_label)}の{esc(g["src_doc"])}（ページ末尾）</p>
     <div class="lead">
-      <p>「どこなら当たりやすいの？」。{esc(g["label"])}の申し込みで、いちばん多い迷いです。</p>
+      <p>「どこなら当たりやすいの？」。{esc(g["body"])}の申し込みで、よくある迷いです。</p>
       <p>答えは「団地ごとに大きく違う」です。このページでは、{esc(round_label)}の{esc(g["src_doc"])}に載っている<b>各団地の「前回の倍率」{len(rows)}件</b>を、{esc(g["unit"])}ごとにまとめました。{whole}全体の中央値は <b>{fmt_ratio(X["med"])}倍</b>です。</p>
     </div>
     <ul class="summary">
@@ -342,13 +347,13 @@ def build():
     </ul>
     <div class="map-cta">
       <a class="btn" href="/">地図で今の募集を見る</a>
-      <a class="btn ghost" href="/guide/toei-moushikomi.html">{"申し込み方（はじめての人向け）" if op == "toei" else "都営住宅の申し込み方（参考）"}</a>
+      <a class="btn ghost" href="{g["howto"][0]}"{"" if op == "toei" else ' target="_blank" rel="noopener"'}>{g["howto"][1]}</a>
     </div>
 
     <h2>{esc(g["unit"])}ごとの倍率（低い順）</h2>
     <p>中央値は「真ん中の団地の倍率」です。極端に高い団地が1つあっても引っ張られません。</p>
     {city_table(g, asc)}
-    <p class="hint">件数は、倍率の数字がある団地（住戸区分）の数です。倍率の無い団地（前回募集が無かったなど）は数えていません。</p>
+    <p class="hint">件数は、倍率の数字がある団地（住戸区分）の数です。倍率の無い団地（前回募集が無かったなど）は数えていません。＊印は件数が1〜2件で、目安にしかなりません。</p>
 
     <h2>倍率が高い{esc(g["unit"])}（上位10）</h2>
     {city_table(g, desc[:10])}
@@ -360,6 +365,7 @@ def build():
     <h2>{whole}で倍率が高かった団地（{TOP_N}件）</h2>
     {listing_table(high, with_city=True)}
     {reading_block(g["unit"][0])}
+    {g["extra"]}
     {cards_block("", g["pref"])}
     {job_block(idx_area)}
     {next_block(g)}
@@ -370,7 +376,7 @@ def build():
     {other_group_block(op)}
     <div class="map-cta">
       <a class="btn" href="/">地図で今の募集を見る</a>
-      <a class="btn ghost" href="/guide/toei-moushikomi.html">{"申し込み方（はじめての人向け）" if op == "toei" else "都営住宅の申し込み方（参考）"}</a>
+      <a class="btn ghost" href="{g["howto"][0]}"{"" if op == "toei" else ' target="_blank" rel="noopener"'}>{g["howto"][1]}</a>
     </div>
     {sources_block(g, official_urls, data_date, round_label)}
   </div>
@@ -411,6 +417,7 @@ def build():
     {listing_table(rs)}
     <p class="hint">家賃は一番安い額です（世帯の収入で変わります）。戸数は今回の募集戸数、倍率は前回の募集のものです。</p>
     {reading_block(g["unit"][0])}
+    {g["extra"]}
     {cards_block(city, g["pref"])}
     {job_block(s["slug"] if op == "toei" else f"{op}-{s['slug']}")}
     {next_block(g)}

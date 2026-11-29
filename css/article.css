@@ -75,3 +75,4 @@ table.tbl tr.me td { background: var(--accent-soft); }
   .map-cta { flex-direction: row; }
   .map-cta .btn { flex: 1; }
 }
+table.tbl small.sub { display: block; color: var(--ink-3); font-size: 12px; line-height: 1.5; margin-top: 2px; }
