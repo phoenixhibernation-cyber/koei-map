@@ -31,7 +31,7 @@
         href = `https://px.a8.net/svt/ejp?a8mat=${p.a8mat}`; sub = p.sub || sub; rel = "nofollow sponsored noopener"; partner = p.name;
         pixel = `<img class="a8px" src="https://${p.px}.a8.net/0.gif?a8mat=${p.a8mat}" width="1" height="1" alt="">`;
       }
-      const img = (S.aff_img || []).includes(kind) ? `<img src="/img/cards/${kind}.webp?v=${encodeURIComponent(S.version || "")}" alt="" decoding="async">` : "";
+      const img = (S.aff_img || []).includes(kind) ? `<img src="/img/cards/${kind}.webp?v=${encodeURIComponent(S.version || "")}" alt="${esc(title)}の絵" decoding="async">` : "";
       return `<a class="card pick-${kind}" href="${esc(href)}" target="_blank" rel="${rel}" data-kind="${esc(kind)}" data-partner="${esc(partner)}"><span class="card-img">${img}</span><b>${esc(title)}</b><span class="card-sub">${esc(sub)}</span><span class="card-go">見てみる ›</span>${pixel}</a>`;
     };
     document.querySelectorAll(".pick-cards").forEach((box) => {
