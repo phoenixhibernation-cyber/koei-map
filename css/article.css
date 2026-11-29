@@ -101,3 +101,4 @@ table.tbl td a { display: inline-block; padding: 11px 0; margin: -11px 0; }
 .bars .key { display: inline-block; width: 10px; height: 10px; background: var(--accent); border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
 table.tbl th.wrap { white-space: normal; } table.tbl th.wrap small { display: block; font-weight: 400; font-size: 12px; }
 @media (max-width: 480px) { table.tbl.cmp { font-size: 15px; } table.tbl.cmp th, table.tbl.cmp td { padding: 8px 4px; } }
+.sheet .hint { font-size: 14px; }

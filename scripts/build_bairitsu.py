@@ -58,6 +58,12 @@ ROMAJI_KANAGAWA = {
     "山北町": "yamakita", "中井町": "nakai", "箱根町": "hakone", "清川村": "kiyokawa",
 }
 
+# 市区ごとの補足（自分で原本を確かめた数字だけ）。(本文, 出どころの名前, URL)
+CITY_NOTES = {
+    "調布市": ("調布市に住む人だけが申し込める「地元割当分」の都営住宅は、このページとは別の募集です。令和6年度は、6月が3戸に33件で11.00倍、12月が3戸に56件で18.67倍でした。",
+              "調布市 住宅課の資料（地元割当分入居者の募集）", "https://www.city.chofu.lg.jp/documents/15465/0802_jyuutaku.pdf"),
+}
+
 # 運営元ごとの言い回しと置き場
 GROUPS = {
     "toei": dict(pref="東京都", label="都営住宅", body="都営住宅", unit="区・市", src_org="東京都住宅供給公社", src_doc="募集案内", src_term="前回募集倍率", src_short="都の募集案内", table_note="",
@@ -168,7 +174,7 @@ def job_block(area: str) -> str:
     return f"""
     <section class="next-step">
       <h3>収入を上げる（履歴書を作る）</h3>
-      <p>家賃を下げるのとあわせて、収入を上げるのも一つの手です。仕事探しも始めるなら、まずは履歴書から。</p>
+      <p>落選が続くと、待つあいだの家賃が重くなります。収入を上げる道も見ておくと安心です。仕事探しも始めるなら、まずは履歴書から。</p>
       <a class="btn ghost" href="{esc(href)}" target="_blank" rel="noopener" data-consult="{esc(area)}">履歴書を無料で作る（スマホで完成）</a>
       <p class="hint">同じ運営の「カチトリの履歴書」に移ります。登録なしで始められ、できあがった画面に無料の転職の相談先が出ます。</p>
     </section>"""
@@ -179,8 +185,8 @@ def next_block(g: dict) -> str:
     return f'<p class="hint next-round">{g["next_note"]}</p>'
 
 
-def sources_block(g: dict, official_urls: list[str], data_date: str, round_label: str) -> str:
-    lis = "".join(f'<li>{esc(g["src_org"])}「{esc(round_label)}」 <a href="{esc(u)}" target="_blank" rel="noopener">{esc(u)}</a></li>' for u in official_urls)
+def sources_block(g: dict, official_urls: list[str], data_date: str, round_label: str, note=None) -> str:
+    lis = (f'<li>{esc(note[1])} <a href="{esc(note[2])}" target="_blank" rel="noopener">{esc(note[2])}</a></li>' if note else "") + "".join(f'<li>{esc(g["src_org"])}「{esc(round_label)}」 <a href="{esc(u)}" target="_blank" rel="noopener">{esc(u)}</a></li>' for u in official_urls)
     return f"""
     <section class="sources">
       <h2>出どころ</h2>
@@ -436,6 +442,14 @@ def build():
       <details><summary>この倍率で、次も当たりやすいと言える？</summary><p>言えません。倍率は前回の結果です。募集のたびに変わります。</p></details>
     </div>"""
             under3 = sum(1 for r in rs if r["ratio_prev"] <= 3)
+            fam = [r for r in rs if r.get("persons") and "単身" not in r["persons"]]
+            sgl = [r for r in rs if r.get("persons") and "単身" in r["persons"]]
+            who = []
+            if fam:
+                who.append(f"2人以上で申し込める{len(fam)}件のうち、3倍以下は{sum(1 for r in fam if r['ratio_prev'] <= 3)}件です。")
+            if sgl:
+                who.append(f"1人で申し込める{len(sgl)}件は、" + ("、".join(f"{esc(short_name(r['name']))}（{fmt_ratio(r['ratio_prev'])}倍）" for r in sgl[:4])) + ("など" if len(sgl) > 4 else "") + "です。")
+            who_txt = f"<p>{''.join(who)}</p>" if who else ""
             crumb_up = '<a href="/bairitsu/">前回の倍率</a>' if op == "toei" else f'<a href="/bairitsu/">前回の倍率</a> › <a href="{g["base"]}">{esc(g["pref"])}</a>'
             h = head(title, desc_txt, path, f'<script type="application/ld+json">{ld_json(title, desc_txt, path, data_date, official_urls)}</script>\n')
             h += f"""  <p class="crumb"><a href="/">カチトリ住まい</a> › {crumb_up} › {esc(city)}</p>
@@ -447,6 +461,7 @@ def build():
       <ul class="lows">{lows_li}</ul>
       <p>{s['n']}件のうち {ones}件は1倍以下で、申し込んだ人がほぼ全員当たりました。3倍以下は {under3}件です。</p>
       <p>倍率の数字がある団地（単身・一般世帯などの区分ごと）は <b>{s['n']}件</b>。倍率の中央値（低い順に並べた真ん中の値）は <b>{fmt_ratio(s['med'])}倍</b>で、{len(stats)}の{esc(g["unit"])}の中で低い方から <b>{rank}番目</b>です。</p>
+      {f'<p>{esc(CITY_NOTES[city][0])}（<a href="{esc(CITY_NOTES[city][2])}" target="_blank" rel="noopener">{esc(CITY_NOTES[city][1])}</a>）</p>' if city in CITY_NOTES else ""}
     </div>
     <div class="map-cta">
       <a class="btn" href="/?city={esc(city)}">地図で{esc(city)}の今の募集を見る</a>
@@ -454,8 +469,9 @@ def build():
     </div>
 
     <h2>{esc(city)}の団地ごとの前回の倍率（低い順）</h2>
+    {who_txt}
     {listing_table(rs)}
-    <p class="hint">家賃は下限の額です（世帯の収入で変わります）。戸数は{esc(round_label)}の募集戸数、倍率はその前の募集のものです。「入居 単身」は1人で申し込める住宅です。{g["table_note"]}</p>
+    <p class="hint">家賃は下限の額です（世帯の収入で変わります）。戸数は、{esc(round_label)}の数です。倍率は、その前の募集のものです。「入居 単身」は1人で申し込める住宅です。{g["table_note"]}</p>
     {reading_block(city[-1])}
     {faq}
 
@@ -472,8 +488,7 @@ def build():
     {g["extra"]}
     {cards_block(city, g["pref"])}
     {job_block(s["slug"] if op == "toei" else f"{op}-{s['slug']}")}
-    {next_block(g)}
-    {sources_block(g, official_urls, data_date, round_label)}
+    {sources_block(g, official_urls, data_date, round_label, CITY_NOTES.get(city))}
   </div>
 """
             h += FOOT.replace("{VER}", VER)
