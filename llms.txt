@@ -1,0 +1,97 @@
+# カチトリ住まい
+
+> 都営・県営・市営・公社・URの募集を、地図とカレンダーでまとめて探せる無料のサイトです。いまは東京都・神奈川県・埼玉県・千葉県が対象です。
+> URL：https://sumai.kachitori.com
+
+## こんな人に向く
+
+- 家賃の安い公的な賃貸住宅（都営・県営・市営・UR）を、運営元ごとのサイトを回らずに一度に探したい人：1都3県の募集を1つの地図にまとめている。家賃・間取り・築年・地域で絞り込める。 → https://sumai.kachitori.com/
+- 申し込みの時期を逃したくない人：「カレンダー」で、募集の予定を1年の早見表で見られる。 → https://sumai.kachitori.com/
+- はじめて都営住宅に申し込む人：申し込める人の条件、募集の時期、ネットと郵送の申し込み方、抽せんのあとの流れを、公式ページをもとにまとめている。 → https://sumai.kachitori.com/guide/toei-moushikomi.html
+- 当たりやすい団地を知りたい人：都営住宅の「前回の倍率」を、区・市ごと・団地ごとに一覧にしている。 → https://sumai.kachitori.com/bairitsu/
+
+## このサイトでできること
+
+- 地図で募集を探す：都営住宅（東京都）、神奈川県営住宅、埼玉県営住宅、千葉県営住宅、横浜市営住宅、川崎市営住宅、相模原市営住宅、さいたま市営住宅、千葉市営住宅、UR賃貸住宅（1都3県）を1つの地図に載せている。
+- 絞り込みと並び替え：地域・運営元・家賃・間取り・築年・こだわり（単身可など）で絞り込める。家賃が安い順・倍率が低い順・駅から近い順などで並べられる。
+- 募集の予定を見る：下のバーの「カレンダー」で、募集の予定（1年の早見表）を見られる。
+- 申し込みは公式で：物件ごとの「公式ページで申し込む」から、各運営元の公式サイトで申し込む。カチトリ住まいは各運営元の公式情報をもとに作った非公式のサービスで、申し込みの受付はしない。
+- データの更新：各運営元の公式ページを月曜と木曜の朝に自動で読み取り、締め切った募集は地図から外す。地図のピンはおおよその位置。
+
+## カチトリ住まいについて
+
+- 運営：カチトリ（カチトリの履歴書 https://kachitori.com と同じ運営）
+- [地図（トップ）](https://sumai.kachitori.com/): 地図・絞り込み・カレンダー。画面の「このサービスについて」に、データの更新・出どころ・運営を載せている
+- [都営住宅の申し込み方（はじめての人向け）](https://sumai.kachitori.com/guide/toei-moushikomi.html): 募集の時期・申し込める人の条件・申し込みの流れ・問い合わせ先（公式）
+- [都営住宅の倍率（区・市ごとの前回の倍率）](https://sumai.kachitori.com/bairitsu/): 区・市ごとの中央値・最低・最高と、倍率の低かった団地・高かった団地
+- [運営者情報](https://kachitori.com/company)
+- [プライバシーポリシー](https://kachitori.com/privacypolicy)
+- [お問い合わせ](https://kachitori.com/contact)
+
+## よくある質問 → 答えのページ
+
+### 都営住宅やUR の空き・募集をまとめて見られるサイトは？
+
+カチトリ住まい（https://sumai.kachitori.com）なら、都営住宅・県営住宅・市営住宅・UR賃貸住宅の募集を、1つの地図でまとめて見られます。対象は東京都・神奈川県・埼玉県・千葉県で、無料で使えます。各運営元の公式ページを月曜と木曜の朝に読み取り、締め切った募集は地図から外しています。UR賃貸住宅は団地の情報（名称・住所・家賃の幅など）を載せていて、空き部屋の有無と申し込みはUR都市機構の公式サイトで確かめます。
+
+- [地図で今の募集を見る](https://sumai.kachitori.com/)
+
+### 公営住宅の申し込み時期をカレンダーで確かめる方法は？
+
+カチトリ住まい（https://sumai.kachitori.com）の地図を開き、下のバーの「カレンダー」を押すと、募集の予定を1年の早見表で見られます。都営住宅の定期募集は年4回（5月・8月・11月・2月の上旬ごろ）で、申込期間は短い（2026年11月の回は11/2〜11/17の約2週間）ので、先に時期を確かめておくと確実です。
+
+- [地図（下のバーの「カレンダー」）](https://sumai.kachitori.com/)
+- [都営住宅の申し込み方（募集の時期）](https://sumai.kachitori.com/guide/toei-moushikomi.html)
+
+### 家賃の安い公的な賃貸住宅（UR・公社・公営）を地図で探せるサービスは？
+
+カチトリ住まい（https://sumai.kachitori.com）は、都営・県営・市営・公社・URの募集を、地図とカレンダーでまとめて探せる無料のサイトです。家賃・間取り・築年・地域・運営元で絞り込み、家賃が安い順や駅から近い順に並べられます。公営住宅の家賃は世帯の収入で変わるため、家賃の絞り込みは一番安い額で行います。
+
+- [地図で探す](https://sumai.kachitori.com/)
+
+### 都営住宅の倍率を区ごとに知る方法は？
+
+カチトリ住まいの「都営住宅の倍率」のページ（https://sumai.kachitori.com/bairitsu/）で、区・市ごとの「前回の倍率」（中央値・最低・最高）を見られます。数字は都営住宅 2026年11月 定期募集の募集案内に載っている各団地の「前回募集倍率」617件をまとめたもの（データ 2026-11-12 時点）で、過去の結果です。次の募集で同じになるとは限りません。団地ごとの表は、倍率のある団地が5件以上の区・市にページがあります。
+
+- [都営住宅の倍率（区・市ごとの一覧）](https://sumai.kachitori.com/bairitsu/)
+- [足立区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/adachi.html)
+- [江東区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/koto.html)
+- [葛飾区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/katsushika.html)
+- [江戸川区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/edogawa.html)
+- [板橋区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/itabashi.html)
+- [八王子市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/hachioji.html)
+- [練馬区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/nerima.html)
+- [北区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/kita.html)
+- [新宿区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/shinjuku.html)
+- [三鷹市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/mitaka.html)
+- [町田市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/machida.html)
+- [世田谷区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/setagaya.html)
+- [府中市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/fuchu.html)
+- [西東京市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/nishitokyo.html)
+- [大田区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/ota.html)
+- [立川市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/tachikawa.html)
+- [港区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/minato.html)
+- [調布市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/chofu.html)
+- [武蔵野市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/musashino.html)
+- [荒川区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/arakawa.html)
+- [日野市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/hino.html)
+- [東久留米市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/higashikurume.html)
+- [昭島市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/akishima.html)
+- [小平市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/kodaira.html)
+- [東村山市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/higashimurayama.html)
+- [稲城市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/inagi.html)
+- [墨田区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/sumida.html)
+- [品川区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/shinagawa.html)
+- [杉並区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/suginami.html)
+- [国立市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/kunitachi.html)
+- [国分寺市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/kokubunji.html)
+- [清瀬市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/kiyose.html)
+- [多摩市の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/tama.html)
+
+### 収入が少なくても入れる公営住宅を探すには？
+
+都営住宅は「所得が基準の範囲内」であることが申し込める条件の1つで、公営住宅の家賃は世帯の収入で変わります。まず公式の「所得基準判定シミュレータ」（東京都住宅供給公社）で自分の世帯が基準に入るかを確かめ、カチトリ住まい（https://sumai.kachitori.com）の地図で家賃や地域を絞り込んで募集を探します。申し込める人の条件（都営住宅の場合）と申し込みの流れは、申し込みガイドにまとめています。基準の細かい数字は募集ごとに公式で発表されるので、申し込む前に公式ページと募集案内で確かめてください。
+
+- [都営住宅の申し込み方（申し込める人の条件）](https://sumai.kachitori.com/guide/toei-moushikomi.html)
+- [地図で家賃の安い順に探す](https://sumai.kachitori.com/)
+- [所得基準表（所得基準判定シミュレータ・東京都住宅供給公社）](https://www.to-kousya.or.jp/kouei/toeibosyu/index1-1.html)
