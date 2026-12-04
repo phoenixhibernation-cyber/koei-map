@@ -416,3 +416,8 @@ button { cursor: pointer; }
 .cards-h .pr { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; font-size: 10.5px; line-height: 16px; color: var(--ink-3); vertical-align: 1px; }
 .card .a8px { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .card { position: relative; }
+/* 一覧の下：区・市ごとの倍率ページへのリンク（HTMLに最初から置く。2026-12-04） */
+.area-links { margin: 10px auto 0; width: fit-content; max-width: 92%; font-size: 12.5px; color: var(--accent-soft-ink); }
+.area-links summary { cursor: pointer; text-align: center; text-decoration: underline; }
+.area-links nav { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; padding: 8px 0 0; }
+.area-links a { color: var(--accent-soft-ink); }
