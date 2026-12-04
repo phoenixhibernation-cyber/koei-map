@@ -32,7 +32,7 @@
     "rent": [
       { "id": "s00000019376001", "name": "ビレッジハウス", "sub": "家賃2万円台から。敷金・礼金・手数料・更新料0円", "score": 95, "status": "pending" },
       { "id": "s00000016994001", "name": "部屋まる。", "sub": "東京の家賃7万円以下の専門店", "score": 75, "status": "pending" },
-      { "id": "s00000020603002", "name": "クロスワンルーム", "sub": "都内3.8万円から。家具家電付き・敷金礼金0円", "score": 70, "status": "active", "a8mat": "4BGHVT+AS6OQQ+4EZ2+BZO4I", "px": "www15" },
+      { "id": "s00000020603002", "name": "クロスワンルーム", "sub": "家具家電付き・敷金礼金0円の部屋あり（条件はリンク先で）", "score": 70, "status": "active", "a8mat": "4BGHVT+AS6OQQ+4EZ2+BZO4I", "px": "www15" },
       { "id": "s00000023134001", "name": "レオパレス21", "sub": "家具家電付きの部屋を探す", "score": 65, "status": "pending" },
       { "id": "s00000027882001", "name": "home365", "sub": "AIで賃貸探しをサポート", "score": 55, "status": "pending" }
     ]

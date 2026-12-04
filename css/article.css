@@ -37,6 +37,8 @@ table.tbl th, table.tbl td { padding: 8px 8px; border-bottom: 1px solid var(--li
 table.tbl th { font-size: 12px; color: var(--ink-3); font-weight: 600; background: #fafbfd; }
 table.tbl td.num, table.tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
 table.tbl td.wrap { white-space: normal; }
+table.tbl td.wrap:first-child { min-width: 7em; }
+table.tbl td.wrap:nth-child(2) { min-width: 5em; }
 table.tbl tr.me td { background: var(--accent-soft); }
 .ratio-pill { display: inline-block; min-width: 46px; text-align: center; font-weight: 700; border-radius: 999px; padding: 2px 8px; font-size: 13px; }
 .ratio-pill.r1 { background: #e6f4ea; color: #188038; }
@@ -54,11 +56,17 @@ table.tbl tr.me td { background: var(--accent-soft); }
 .sources ul { padding-left: 1.3em; }
 .sources a { color: var(--ink-3); overflow-wrap: anywhere; }
 .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
-.chip-row a { display: inline-block; font-size: 13px; padding: 6px 11px; border-radius: 16px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); text-decoration: none; }
+.chip-row a { display: inline-block; font-size: 14px; padding: 11px 14px; border-radius: 16px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); text-decoration: none; }
 .chip-row a:hover { border-color: var(--accent); color: var(--accent); }
 .site-foot { font-size: 12px; color: var(--ink-3); margin: 24px 0 0; line-height: 1.8; }
 .site-foot a { color: var(--ink-3); }
 .line-cta.article { margin: 18px 0; }
+/* 倍率ページの「落ちたときの次の一手」（仕事の相談の入口）。表を見るじゃまをしないよう、細い線の枠に控えめなボタン1つ */
+.next-step { border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 4px; margin: 18px 0 14px; }
+.next-step .next-step-h { font-weight: 700; font-size: 15px; margin: 0 0 4px; }
+.next-step p { font-size: 14.5px; }
+.next-step .btn { display: flex; width: 100%; margin: 0 0 10px; }
+.next-step .hint { font-size: 12.5px; color: var(--ink-3); }
 @media (min-width: 900px) {
   article, .sheet { padding: 28px 32px 32px; }
   article h1, .sheet h1 { font-size: 28px; }
@@ -67,3 +75,30 @@ table.tbl tr.me td { background: var(--accent-soft); }
   .map-cta { flex-direction: row; }
   .map-cta .btn { flex: 1; }
 }
+table.tbl small.sub { display: block; color: var(--ink-3); font-size: 14px; line-height: 1.5; margin-top: 2px; }
+table.tbl a { color: var(--accent); }
+.faq { margin: 0 0 20px; }
+@media (max-width: 480px) {
+  table.tbl th, table.tbl td { padding: 8px 5px; }
+  table.tbl td.wrap:first-child { min-width: 6.5em; }
+  .ratio-pill { min-width: 0; padding: 2px 6px; }
+}
+table.tbl td.city { word-break: keep-all; }
+/* 2026-11-29 採点の直し：表の字を大きく、市区名のリンクの押す所を高く、比べる棒 */
+table.tbl { font-size: 16px; }
+table.tbl th { font-size: 14px; }
+table.tbl small.sub { color: var(--ink-2); }
+table.tbl td a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+.lead ul.lows { padding-left: 1.4em; margin: 0 0 8px; }
+.sheet h3 { font-size: 16px; margin: 18px 0 8px; }
+.pick-sec h3 .pr { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; font-size: 10.5px; line-height: 16px; color: var(--ink-3); font-weight: 400; vertical-align: 2px; }
+.next-step h3 { margin-top: 0; }
+.bars { margin: 0 0 14px; }
+.bars-row { display: flex; align-items: flex-end; gap: 2px; height: 72px; border-bottom: 1px solid var(--line); }
+.bars-row i { flex: 1; background: #c9d4e3; border-radius: 2px 2px 0 0; }
+.bars-row i.me { background: var(--accent); }
+.bars figcaption { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+.bars .key { display: inline-block; width: 10px; height: 10px; background: var(--accent); border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+table.tbl th.wrap { white-space: normal; } table.tbl th.wrap small { display: block; font-weight: 400; font-size: 12px; }
+@media (max-width: 480px) { table.tbl.cmp { font-size: 15px; } table.tbl.cmp th, table.tbl.cmp td { padding: 8px 4px; } }
+.sheet .hint { font-size: 14px; }
