@@ -5,6 +5,7 @@
   python3 scripts/indexnow.py            # 本番の sitemap.xml を読んで送る
   python3 scripts/indexnow.py --local    # 手元の sitemap.xml を読んで送る
   python3 scripts/indexnow.py --dry-run  # 送らずに、送るURLだけ出す
+  python3 scripts/indexnow.py https://sumai.kachitori.com/ ...  # 直したページだけ送る（URLを並べる）
 
 鍵はサイトの直下にある「32桁の16進数.txt」（中身＝ファイル名）。IndexNow の仕組み上、公開される鍵。
 返ってきた HTTP の番号を出す（200/202 が受付。422 は鍵やURLの不一致、429 は送りすぎ）。
@@ -43,10 +44,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--local", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("urls", nargs="*", help="送るURL（省略すると sitemap の全URLと /llms.txt）")
     a = ap.parse_args()
     key = find_key()
     urls = []
-    for u in sitemap_urls(a.local) + EXTRA:
+    for u in (a.urls or sitemap_urls(a.local) + EXTRA):
         if u.startswith(BASE + "/") or u == BASE:
             if u not in urls:
                 urls.append(u)
