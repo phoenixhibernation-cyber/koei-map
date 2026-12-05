@@ -96,7 +96,7 @@
    "long": "川崎市営住宅",
    "color": "#e37400",
    "pref": "神奈川県",
-   "url": "https://www.city.kawasaki.jp/500/page/0000191065.html",
+   "url": "https://www.kawasaki-jk.or.jp/shiei/subpage/page4.php",
    "schedule": {
     "months": [
      3,
@@ -266,8 +266,19 @@
    "label": "川崎市営住宅 常時募集（申込順）",
    "kind": "先着順・公社窓口で申込",
    "anytime": true,
-   "url": "https://www.city.kawasaki.jp/500/page/0000191069.html",
+   "url": "https://www.kawasaki-jk.or.jp/shiei/subpage/page5.php",
    "note": "定期募集で応募がなかった住戸。一覧は毎週火曜に更新"
+  },
+  {
+   "id": "kawasaki-2026-12",
+   "operator": "kawasaki",
+   "label": "川崎市営住宅 12月定期募集（第3回）",
+   "kind": "抽選・郵送または持参・インターネット申込",
+   "apply_from": "2026-12-09",
+   "apply_to": "2026-12-18",
+   "url": "https://www.kawasaki-jk.or.jp/shiei/subpage/page4.php",
+   "note": "年4回（6・9・12・3月）。募集する住戸の一覧（募集住戸編）は申込期間中に公社のページに出る",
+   "lottery": "2027-02-09"
   },
   {
    "id": "chibacity-2027-01",

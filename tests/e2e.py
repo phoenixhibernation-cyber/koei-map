@@ -31,14 +31,26 @@ with sync_playwright() as p:
     pg.click('#bbar [data-tab=filter]'); pg.wait_for_timeout(200); pg.click('[data-sec=area] .acc-head'); pg.wait_for_timeout(300)
     pg.screenshot(path=OUT / "02_filter_area.png")
     pg.click('.ck.pref:has-text("東京都") input'); pg.wait_for_timeout(200); pg.click('.city-grid .ck:has-text("板橋区") input'); pg.click("#popDone"); pg.wait_for_timeout(500)
-    c2 = pg.inner_text("#count"); check("板橋区で絞れる: " + c2.split("\n")[0], 90 <= int(c2.split("件")[0].replace(",", "")) <= 200)
+    # 件数の決まった幅では見ない（都営の募集が無い時期は少なくなる）。データから「板橋区で今申し込める数」を数えて、画面の件数と同じかで見る
+    want = pg.evaluate("""async () => {
+      const [rd, ld] = await Promise.all([fetch('data/rounds.json').then(r => r.json()), fetch('data/listings.json').then(r => r.json())]);
+      const t = new Date(); const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+      const st = (r) => !r ? 'open' : r.anytime ? 'anytime' : (r.apply_from && r.apply_to) ? (today < r.apply_from ? 'up' : today <= r.apply_to ? 'open' : 'closed') : 'up';
+      const by = new Map(rd.rounds.map(r => [r.id, r]));
+      const now = ld.items.filter(x => ['open', 'anytime'].includes(st(by.get(x.round_id))));
+      const c = now.filter(x => x.city === '板橋区');
+      return { city: c.length, all: now.length, ids: c.map(x => x.id) };
+    }""")
+    c2 = pg.inner_text("#count"); n2 = int(c2.split("件")[0].replace(",", ""))
+    shown_ids = pg.eval_on_selector_all("#list .item", "els => els.map(e => e.dataset.id)")
+    check(f"板橋区で絞れる: {n2}件（データでは{want['city']}件・全体{want['all']}件）", n2 == want["city"] and n2 < want["all"] and set(shown_ids) <= set(want["ids"]) and (n2 > 0 or pg.is_visible("#empty")))
 
     # もっと条件（倍率3倍以下）→ 築年の並び替え
     pg.click('#bbar [data-tab=filter]'); pg.wait_for_timeout(200); pg.click('[data-sec=more] .acc-head'); pg.wait_for_timeout(300)
     pg.select_option('#popBody select >> nth=1', "3"); pg.click("#popDone"); pg.wait_for_timeout(400)
     c3 = pg.inner_text("#count"); check("倍率3倍以下で絞れる: " + c3.split("\n")[0], "件" in c3 and "90件" not in c3)
     pg.select_option("#sort", "old"); pg.wait_for_timeout(400)
-    check("築年が古い順に並ぶ", pg.evaluate("document.querySelector('#list .item .sub').textContent") is not None)
+    check("築年が古い順に並ぶ（0件のときは並べる物が無いので見ない）", pg.locator("#list .item").count() == 0 or pg.evaluate("document.querySelector('#list .item .sub').textContent") is not None)
     pg.evaluate("document.getElementById('condClear').click()"); pg.wait_for_timeout(300); pg.click('#bbar [data-tab=filter]'); pg.wait_for_timeout(200); pg.click('[data-sec=area] .acc-head'); pg.click('.ck.pref:has-text("東京都") input'); pg.wait_for_timeout(200); pg.click('.city-grid .ck:has-text("板橋区") input'); pg.click("#popDone"); pg.wait_for_timeout(400)
 
     # 一覧 → 詳細
