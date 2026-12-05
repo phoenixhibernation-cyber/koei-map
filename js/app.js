@@ -6,7 +6,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const yen = (n) => (n == null ? "—" : n.toLocaleString("ja-JP"));
   const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
-  const VERSION = "2026-11-21d";   // 画面の「このサービスについて」に出す版。index.html の ?v= も同じにする
+  const VERSION = "2026-12-05a";   // 画面の「このサービスについて」に出す版。index.html の ?v= も同じにする
   console.log("カチトリ住まい", VERSION);
   const PAGE = 50;
   const DESKTOP = window.matchMedia("(min-width: 900px)");
@@ -261,6 +261,16 @@
     else if (!NOSAVE && restoreCond()) setTimeout(() => toast("前回の条件で表示しています（「条件を外す」で戻せます）"), 600);
     bindUI();
     apply();
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+  }
+  // トップのまとめのリンク（/#calendar・/#guide-<運営元>）から、早見表やガイドを開く（2026-12-05）
+  function openFromHash() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h === "calendar") openPage("pageCal");
+    else if (h.startsWith("guide-") && OPS[h.slice(6)]) openGuide(h.slice(6));
+    else return;
+    history.replaceState(null, "", location.pathname + location.search);   // 閉じたあと、同じリンクをもう一度押しても開くように
   }
 
   /* ---------------- 絞り込み ---------------- */
@@ -302,7 +312,7 @@
 
   function apply() {
     filtered = ITEMS.filter(matches).sort(SORTS[$("sort").value] || SORTS.rent);
-    renderMarkers(); shown = 0; $("list").innerHTML = ""; renderMore(); renderCount(); renderChips(); saveCond();
+    renderMarkers(); shown = 0; $("list").innerHTML = ""; $("drawerScroll").scrollTop = 0; renderMore(); renderCount(); renderChips(); saveCond();
     if (typeof highlightAreas === "function") highlightAreas(true);
   }
   function renderCount() {

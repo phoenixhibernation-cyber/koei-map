@@ -145,6 +145,14 @@ def main():
     lines += [f"- {x}" for x in nogeo] or ["- なし"]
     (ROOT / "data" / "build_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
+    # トップ（index.html）の「JS が無くても読める中身」と sitemap の / の lastmod を、今のデータで作り直す（2026-12-05）
+    try:
+        import build_home
+        sys.argv = [sys.argv[0], "--today", today.isoformat()]
+        build_home.main()
+    except Exception:
+        traceback.print_exc()
+        failed.append("build_home")
     sys.exit(2 if failed else 0)
 
 
