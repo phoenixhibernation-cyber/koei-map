@@ -1,24 +1,23 @@
-# 作成レポート（2026-12-04）
+# 作成レポート（2026-12-07）
 
 | 運営元 | 件数 | 募集の予定 | エラー |
 |---|---|---|---|
 | toei | 0 | 1 |  |
 | kanagawa | 123 | 3 |  |
 | yokohama | 0 | 3 |  |
-| kawasaki | 0 | 0 | HTTPError: HTTP Error 404: Not Found |
+| kawasaki | 1 | 2 |  |
 | sagamihara | 1 | 2 |  |
 | saitama | 43 | 2 |  |
 | saitamacity | 36 | 1 |  |
 | chiba | 141 | 5 |  |
-| chibacity | 0 | 3 |  |
+| chibacity | 0 | 0 | URLError: <urlopen error timed out> |
 | ur | 702 | 1 |  |
 
-合計 1050 件（前回の値を残した運営元: kawasaki）
+合計 1047 件（前回の値を残した運営元: chibacity）
 
 ## 注意
 
 - toei: 都営: 都営住宅 2026年11月 定期募集 は 2026-11-17 に終了。次の募集ページが出るまで物件なし
-- kanagawa: 件数が前回の半分未満（415→123）。念のため確認
 - yokohama: 横浜市営 常時募集：住戸一覧PDFは robots.txt で禁止の /user_files/ 以下にあるため読んでいない
 - saitamacity: さいたま市営：募集案内PDFは画像だけ（文字なし）で読めない
 - saitamacity: さいたま市営：募集期間中だが募集住宅の一覧が読めず、全団地を団地情報として出した
