@@ -153,6 +153,13 @@ def main():
     except Exception:
         traceback.print_exc()
         failed.append("build_home")
+    # 倍率ページ（bairitsu/*.html）の「いま申し込める募集」などを今のデータで作り直す（2026-12-08）
+    try:
+        import build_bairitsu
+        build_bairitsu.build()
+    except BaseException:
+        traceback.print_exc()
+        failed.append("build_bairitsu")
     sys.exit(2 if failed else 0)
 
 

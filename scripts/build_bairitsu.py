@@ -8,10 +8,14 @@
   bairitsu/<区市のローマ字>.html  区市ごとのページ（倍率のある団地が MIN_ROWS 件以上の区市だけ）
   sitemap.xml                    / と guide/*.html と bairitsu/*.html を載せ直す
 数字の出どころは data/listings.json の ratio_prev（都営の募集案内に載っている「前回募集倍率」）。
-データが更新されたら（月・木の自動更新のあと）このスクリプトを再実行する。
+データが更新されたら（月・木の自動更新のあと）このスクリプトを再実行する（build_all.py の最後で自動で呼ばれる）。
+募集が終わると listings.json から都営の行が消えるので、倍率のある行は data/bairitsu_rows.json に控えておき、
+listings.json に無いときは控えでページを作る（ページが消えないように）。
+区・市ごとのページには、その区・市だけの事実（いま申し込める募集・倍率が低かった区分と間取り・近くの区・市）を足す（2026-12-08）。
+sitemap.xml の lastmod は、ページの中身が変わったときだけ今日にする（変わらなければ前の日付のまま）。
 """
 from __future__ import annotations
-import json, html, pathlib, statistics, datetime, re, glob
+import json, html, pathlib, statistics, datetime, re, glob, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "bairitsu"
@@ -19,6 +23,29 @@ SITE = "https://sumai.kachitori.com"
 MIN_ROWS = 5          # 区市ページを作る最少件数（少なすぎる区市は一覧の表にだけ出す）
 TOP_N = 20            # 都内全体の「低い団地」「高い団地」の件数
 GA_ID = "G-RQX3SMF3CR"
+SNAP = ROOT / "data" / "bairitsu_rows.json"
+SNAP_KEEP = ["name", "city", "category", "persons", "layout", "area_text", "rent_min", "units", "ratio_prev", "official_url", "round_id"]
+
+# 近くの区・市（倍率ページのある区・市だけ。隣り合う区・市を先に、足りなければ近い区・市）。「近くの区・市の倍率」のリンクに使う
+NEAR = {
+    "足立区": ["葛飾区", "荒川区", "北区", "板橋区"], "荒川区": ["足立区", "北区", "墨田区", "葛飾区"],
+    "江戸川区": ["葛飾区", "江東区", "墨田区", "足立区"], "葛飾区": ["足立区", "江戸川区", "墨田区", "荒川区"],
+    "墨田区": ["江東区", "葛飾区", "荒川区", "江戸川区"], "江東区": ["墨田区", "江戸川区", "港区", "品川区"],
+    "港区": ["品川区", "新宿区", "江東区", "大田区"], "品川区": ["大田区", "港区", "世田谷区", "江東区"],
+    "大田区": ["品川区", "世田谷区", "港区"], "世田谷区": ["大田区", "杉並区", "調布市", "三鷹市", "品川区"],
+    "新宿区": ["港区", "杉並区", "練馬区", "板橋区"], "杉並区": ["世田谷区", "練馬区", "三鷹市", "武蔵野市", "新宿区"],
+    "練馬区": ["板橋区", "杉並区", "武蔵野市", "西東京市", "北区"], "板橋区": ["北区", "練馬区", "足立区", "新宿区"],
+    "北区": ["板橋区", "足立区", "荒川区", "練馬区"],
+    "八王子市": ["日野市", "町田市", "多摩市", "昭島市"], "立川市": ["昭島市", "日野市", "国立市", "国分寺市", "小平市"],
+    "武蔵野市": ["三鷹市", "練馬区", "杉並区", "西東京市"], "三鷹市": ["武蔵野市", "調布市", "府中市", "世田谷区", "杉並区"],
+    "府中市": ["調布市", "国分寺市", "国立市", "多摩市", "稲城市"], "昭島市": ["立川市", "日野市", "八王子市"],
+    "調布市": ["府中市", "三鷹市", "世田谷区", "稲城市"], "町田市": ["八王子市", "多摩市", "稲城市"],
+    "小平市": ["国分寺市", "立川市", "東村山市", "西東京市"], "日野市": ["八王子市", "立川市", "昭島市", "国立市", "多摩市"],
+    "東村山市": ["小平市", "清瀬市", "東久留米市"], "国分寺市": ["小平市", "立川市", "国立市", "府中市"],
+    "国立市": ["立川市", "国分寺市", "府中市", "日野市"], "清瀬市": ["東村山市", "東久留米市", "西東京市"],
+    "東久留米市": ["清瀬市", "東村山市", "西東京市", "小平市", "練馬区"], "多摩市": ["八王子市", "日野市", "府中市", "稲城市", "町田市"],
+    "稲城市": ["府中市", "調布市", "多摩市", "町田市"], "西東京市": ["練馬区", "武蔵野市", "小平市", "東久留米市"],
+}
 
 # 東京都の区市町村 → URL に使うローマ字
 ROMAJI = {
@@ -130,19 +157,123 @@ def reading_block() -> str:
     </ol>"""
 
 
+def load_rows(data: dict, rounds: dict):
+    """都営の倍率のある行・データの日付・募集の名前。listings.json に無ければ控え（data/bairitsu_rows.json）から。"""
+    snap = json.loads(SNAP.read_text(encoding="utf-8")) if SNAP.exists() else {}
+    cur = [r for r in data["items"] if r.get("operator") == "toei" and isinstance(r.get("ratio_prev"), (int, float)) and r["ratio_prev"] > 0]
+    if cur:
+        ids = sorted({r["round_id"] for r in cur})
+        label = "・".join(rd["label"] for rd in rounds["rounds"] if rd["id"] in ids) or "都営住宅 定期募集"
+        ent = {"data_date": data.get("generated_at") or datetime.date.today().isoformat(), "round_label": label,
+               "rows": [{k: r.get(k) for k in SNAP_KEEP} for r in cur]}
+        old = snap.get("toei", {})
+        if old.get("rows") != ent["rows"] or old.get("round_label") != label:
+            snap["toei"] = ent
+            SNAP.write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
+        else:
+            ent = old   # 中身が同じなら日付も前のまま
+    elif "toei" in snap:
+        ent = snap["toei"]
+        print(f"toei: listings.json に倍率が無いので控え（{ent['data_date']} 時点・{len(ent['rows'])}件）で作る")
+    else:
+        sys.exit("都営の倍率が listings.json にも控えにもありません")
+    return ent["rows"], ent["data_date"], ent["round_label"]
+
+
+def jdate(iso: str) -> str:
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.year}年{d.month}月{d.day}日"
+
+
+def now_block(city: str, data: dict, rounds: dict, today: str) -> str:
+    """その区・市で今申し込める募集（listings.json と rounds.json から。月・木の自動更新で作り直す）。"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_home import round_status
+    ops = rounds["operators"]
+    lis = []
+    toei_open = False
+    for rd in rounds["rounds"]:
+        st = round_status(rd, today)
+        if st not in ("open", "anytime"):
+            continue
+        n = sum(1 for it in data["items"] if it.get("round_id") == rd["id"] and it.get("pref") == "東京都" and it.get("city") == city)
+        if not n:
+            continue
+        toei_open = toei_open or rd["operator"] == "toei"
+        if st == "anytime":
+            when = "先着順・いつでも申し込めます"
+            if rd["operator"] == "ur":
+                when += "（空き部屋の有無は UR の公式サイトで確かめます）"
+        else:
+            when = f"申し込みは {jdate(rd['apply_from'])}〜{jdate(rd['apply_to'])}"
+        unit = "団地" if rd["operator"] == "ur" else "件"
+        lis.append(f'<li><b>{esc(ops.get(rd["operator"], {}).get("long", rd["label"]).replace("（1都3県）", ""))}</b>：{esc(city)}に{n}{unit}。{esc(when)}。</li>')
+    if not toei_open:
+        nxt = [rd for rd in rounds["rounds"] if rd["operator"] == "toei" and round_status(rd, today) == "upcoming"]
+        nxt.sort(key=lambda rd: rd.get("apply_from") or rd.get("expected") or "9")
+        if nxt and nxt[0].get("apply_from"):
+            tail = f"次の定期募集の申し込みは {jdate(nxt[0]['apply_from'])}〜{jdate(nxt[0]['apply_to'])} です。"
+        elif nxt:
+            tail = f"次の定期募集は{esc(nxt[0].get('expected') or '')}ごろの見込みです（例年の時期から。日付は東京都の発表待ち）。"
+        else:
+            tail = "次の定期募集は例年2月・5月・8月・11月の上旬ごろです（日付は東京都の発表待ち）。"
+        lis.insert(0, f'<li><b>都営住宅</b>：いまは募集がありません。{tail}</li>')
+    return f"""
+    <section class="city-now">
+      <h2>{esc(city)}でいま申し込める募集</h2>
+      <ul>{"".join(lis)}</ul>
+      <p class="hint">カチトリ住まいのデータ（{esc(data.get("generated_at") or today)} 時点・月曜と木曜の朝に更新）より。区営・市営の住宅など、このサイトで扱っていない募集は入っていません。</p>
+    </section>"""
+
+
+def low_sentence(city: str, rs: list) -> str:
+    """その区・市で前回の倍率がいちばん低かった区分と間取りを、表から言い切る1文。"""
+    def lowest(key):
+        g: dict[str, list] = {}
+        for r in rs:
+            k = (r.get(key) or "").replace("住宅", "")
+            if k:
+                g.setdefault(k, []).append(r["ratio_prev"])
+        if not g:
+            return None, 0
+        med, _, k, n = min((statistics.median(v), -len(v), k, len(v)) for k, v in g.items())
+        num = f"{n}件・中央値 {fmt_ratio(med)}倍" if n > 1 else f"1件・{fmt_ratio(med)}倍"
+        return f"「{esc(k)}」（{num}）", len(g)
+    cat, ncat = lowest("category")
+    lay, _ = lowest("layout")
+    if not lay:
+        return ""
+    if ncat > 1:
+        return f'<p class="city-low">{esc(city)}で前回の倍率がいちばん低かったのは、区分では{cat}、間取りでは{lay}でした。</p>'
+    allcat = f"（区分はすべて{cat.split('（')[0]}）" if cat else ""
+    return f'<p class="city-low">{esc(city)}で前回の倍率がいちばん低かった間取りは、{lay}でした{allcat}。</p>'
+
+
+def near_block(city: str, stats_by_city: dict) -> str:
+    links = []
+    for c in NEAR.get(city, []):
+        s = stats_by_city.get(c)
+        if s and s["page"]:
+            links.append(f'<a href="/bairitsu/{s["slug"]}.html">{esc(c)}（中央値 {fmt_ratio(s["med"])}倍）</a>')
+    if not links:
+        return ""
+    return f"""
+    <h2>近くの区・市の倍率</h2>
+    <div class="chip-row">{"".join(links)}</div>"""
+
+
 def build():
     data = json.loads((ROOT / "data" / "listings.json").read_text(encoding="utf-8"))
     rounds = json.loads((ROOT / "data" / "rounds.json").read_text(encoding="utf-8"))
     site = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
     global VER
     VER = re.sub(r"[^0-9a-z]", "", site.get("version", ""))   # 2026-11-14b → 20261114b（index.html の ?v= と同じ）
-    data_date = data.get("generated_at") or datetime.date.today().isoformat()
-    toei_all = [r for r in data["items"] if r.get("operator") == "toei"]
-    rows = [r for r in toei_all if isinstance(r.get("ratio_prev"), (int, float)) and r["ratio_prev"] > 0]
-    round_ids = sorted({r["round_id"] for r in toei_all})
-    round_label = "・".join(rd["label"] for rd in rounds["rounds"] if rd["id"] in round_ids) or "都営住宅 定期募集"
+    rows, data_date, round_label = load_rows(data, rounds)
     official_urls = sorted({r["official_url"] for r in rows if r.get("official_url")})
-    today = datetime.date.today().isoformat()
+    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
+    if "--today" in sys.argv:
+        today = sys.argv[sys.argv.index("--today") + 1]
+    written: dict[str, str] = {}   # 書き出すページ（パス → 中身）。前と同じなら lastmod を変えない
 
     by_city: dict[str, list] = {}
     for r in rows:
@@ -160,9 +291,7 @@ def build():
     all_vals = [r["ratio_prev"] for r in rows]
     overall_med = statistics.median(all_vals)
 
-    OUT.mkdir(exist_ok=True)
-    for old in OUT.glob("*.html"):
-        old.unlink()
+    stats_by_city = {s["city"]: s for s in stats}
 
     def city_link(s):
         return f'<a href="/bairitsu/{s["slug"]}.html">{esc(s["city"])}</a>' if s["page"] else esc(s["city"])
@@ -244,7 +373,7 @@ def build():
   </div>
 """
     h += FOOT.replace("{VER}", VER)
-    (OUT / "index.html").write_text(h, encoding="utf-8")
+    written["/bairitsu/"] = h
 
     # ---- 区・市ごとのページ ----
     made = []
@@ -254,8 +383,10 @@ def build():
         city = s["city"]
         rs = sorted(by_city[city], key=lambda r: (r["ratio_prev"], -(r.get("units") or 0)))
         rank = asc.index(s) + 1
-        title = f"{city}の都営住宅 前回の倍率｜団地ごとの一覧（低い順）と当たりやすさ"
-        desc_txt = f"{city}の都営住宅の「前回の倍率」を団地ごとに一覧にしました（{round_label}の募集案内より、{s['n']}件）。中央値{fmt_ratio(s['med'])}倍、最低{fmt_ratio(s['lo'])}倍〜最高{fmt_ratio(s['hi'])}倍。地図で{city}の今の募集にそのまま進めます。"
+        near_names = [c for c in NEAR.get(city, []) if stats_by_city.get(c, {}).get("page")]
+        title = f"{city}の都営住宅の倍率｜前回の中央値{fmt_ratio(s['med'])}倍・{s['n']}件を低い順に（最低{fmt_ratio(s['lo'])}倍）"
+        desc_txt = (f"{city}の都営住宅、前回の倍率は{s['n']}件で中央値{fmt_ratio(s['med'])}倍（{len(stats)}の区・市で低い方から{asc.index(s) + 1}番目）。"
+                    f"最低は{rs[0]['name']}の{fmt_ratio(rs[0]['ratio_prev'])}倍。いま申し込める募集と、{'・'.join(near_names[:2])}など近くの倍率も。")
         path = f"/bairitsu/{s['slug']}.html"
         ld = json.dumps({"@context": "https://schema.org", "@type": "Dataset", "name": title, "description": desc_txt, "url": SITE + path,
                          "dateModified": data_date, "creator": {"@type": "Organization", "name": "カチトリ住まい"}, "isBasedOn": official_urls}, ensure_ascii=False)
@@ -279,9 +410,12 @@ def build():
     <h2>{esc(city)}の団地ごとの前回の倍率（低い順）</h2>
     {listing_table(rs)}
     <p class="hint">家賃は一番安い額です（世帯の収入で変わります）。戸数は今回の募集戸数、倍率は前回の募集のものです。</p>
+    {low_sentence(city, rs)}
+    {now_block(city, data, rounds, today)}
     {reading_block()}
     {cards_block(city)}
     {line_block()}
+    {near_block(city, stats_by_city)}
 
     <h2>ほかの区・市と比べる</h2>
     {city_table(asc, me=city)}
@@ -293,22 +427,41 @@ def build():
   </div>
 """
         h += FOOT.replace("{VER}", VER)
-        (OUT / f"{s['slug']}.html").write_text(h, encoding="utf-8")
+        written[path] = h
         made.append(path)
 
+    # ---- ページを書き出す（中身が変わったページだけ lastmod を今日に） ----
+    OUT.mkdir(exist_ok=True)
+    def file_of(path):
+        return OUT / ("index.html" if path == "/bairitsu/" else path.rsplit("/", 1)[1])
+    keep = {file_of(p) for p in written}
+    for old in OUT.glob("*.html"):
+        if old not in keep:
+            old.unlink()
+    changed = set()
+    for path, body in written.items():
+        f = file_of(path)
+        if not f.exists() or f.read_text(encoding="utf-8") != body:
+            f.write_text(body, encoding="utf-8")
+            changed.add(path)
+    sm_path = ROOT / "sitemap.xml"
+    prev_lm = dict(re.findall(r"<loc>" + re.escape(SITE) + r"([^<]*)</loc>\s*<lastmod>([^<]*)</lastmod>", sm_path.read_text(encoding="utf-8"))) if sm_path.exists() else {}
+    lm = lambda p: today if (p in changed or p not in prev_lm) else prev_lm[p]
+
     # ---- sitemap.xml ----
-    urls = [("/", today, "daily")]
+    urls = [("/", prev_lm.get("/", today), "daily")]
     for p in sorted(glob.glob(str(ROOT / "guide" / "*.html"))):
-        urls.append(("/guide/" + pathlib.Path(p).name, today, "monthly"))
-    urls.append(("/bairitsu/", today, "weekly"))
-    urls += [(p, today, "weekly") for p in made]
+        g = "/guide/" + pathlib.Path(p).name
+        urls.append((g, prev_lm.get(g, today), "monthly"))
+    urls.append(("/bairitsu/", lm("/bairitsu/"), "weekly"))
+    urls += [(p, lm(p), "weekly") for p in made]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lastmod, freq in urls:
         sm.append(f"  <url>\n    <loc>{SITE}{esc(loc)}</loc>\n    <lastmod>{lastmod}</lastmod>\n    <changefreq>{freq}</changefreq>\n  </url>")
     sm.append("</urlset>\n")
     (ROOT / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
 
-    print(f"都営 {len(toei_all)}件のうち倍率あり {len(rows)}件／区・市 {len(stats)}（ページを作った {len(made)}）／全体の中央値 {fmt_ratio(overall_med)}倍")
+    print(f"都営の倍率 {len(rows)}件（{data_date} 時点）／区・市 {len(stats)}（ページを作った {len(made)}・中身が変わった {len(changed)}）／全体の中央値 {fmt_ratio(overall_med)}倍")
     print("sitemap.xml:", len(urls), "URL")
 
 
