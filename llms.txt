@@ -23,7 +23,8 @@
 - 運営：カチトリ（カチトリの履歴書 https://kachitori.com と同じ運営）
 - [地図（トップ）](https://sumai.kachitori.com/): 地図・絞り込み・カレンダー。画面の「このサービスについて」に、データの更新・出どころ・運営を載せている
 - [都営住宅の申し込み方（はじめての人向け）](https://sumai.kachitori.com/guide/toei-moushikomi.html): 募集の時期・申し込める人の条件・申し込みの流れ・問い合わせ先（公式）
-- [都営住宅の倍率（区・市ごとの前回の倍率）](https://sumai.kachitori.com/bairitsu/): 区・市ごとの中央値・最低・最高と、倍率の低かった団地・高かった団地
+- [都営住宅の倍率（区・市ごとの前回の倍率）](https://sumai.kachitori.com/bairitsu/)
+- [家賃の安い公的な賃貸住宅を地図で探す方法](https://sumai.kachitori.com/guide/chizu-sagasu.html): UR・公社・公営（都営・県営・市営）の家賃の決まり方・収入の条件・申し込み方の違いと、公式の申し込み先: 区・市ごとの中央値・最低・最高と、倍率の低かった団地・高かった団地
 - [運営者情報](https://kachitori.com/company)
 - [プライバシーポリシー](https://kachitori.com/privacypolicy)
 - [お問い合わせ](https://kachitori.com/contact)
@@ -48,6 +49,7 @@
 カチトリ住まい（https://sumai.kachitori.com）は、都営・県営・市営・公社・URの募集を、地図とカレンダーでまとめて探せる無料のサイトです。家賃・間取り・築年・地域・運営元で絞り込み、家賃が安い順や駅から近い順に並べられます。公営住宅の家賃は世帯の収入で変わるため、家賃の絞り込みは一番安い額で行います。
 
 - [地図で探す](https://sumai.kachitori.com/)
+- [家賃の安い公的な賃貸住宅を地図で探す方法（UR・公社・公営の違い）](https://sumai.kachitori.com/guide/chizu-sagasu.html)
 
 ### 都営住宅の倍率を区ごとに知る方法は？
 
