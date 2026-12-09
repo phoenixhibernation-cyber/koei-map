@@ -24,6 +24,7 @@
 - [地図（トップ）](https://sumai.kachitori.com/): 地図・絞り込み・カレンダー。画面の「このサービスについて」に、データの更新・出どころ・運営を載せている
 - [都営住宅の申し込み方（はじめての人向け）](https://sumai.kachitori.com/guide/toei-moushikomi.html): 2027年2月の定期募集（家族向はポイント方式）の準備・募集の時期・申し込める人の条件・申し込みの流れ・問い合わせ先（公式）
 - [都営住宅の倍率（区・市ごとの前回の倍率）](https://sumai.kachitori.com/bairitsu/): 区・市ごとの中央値・最低・最高と、倍率の低かった団地・高かった団地
+- [都営住宅やURの募集をまとめて見られるサイト](https://sumai.kachitori.com/guide/matome-sagasu.html): 載せている運営元（10）と今申し込める件数、公式の探し先、このサイトで見られる範囲と見られない範囲
 - [運営者情報](https://kachitori.com/company)
 - [プライバシーポリシー](https://kachitori.com/privacypolicy)
 - [お問い合わせ](https://kachitori.com/contact)
@@ -35,6 +36,7 @@
 カチトリ住まい（https://sumai.kachitori.com）なら、都営住宅・県営住宅・市営住宅・UR賃貸住宅の募集を、1つの地図でまとめて見られます。対象は東京都・神奈川県・埼玉県・千葉県で、無料で使えます。各運営元の公式ページを月曜と木曜の朝に読み取り、締め切った募集は地図から外しています。UR賃貸住宅は団地の情報（名称・住所・家賃の幅など）を載せていて、空き部屋の有無と申し込みはUR都市機構の公式サイトで確かめます。
 
 - [地図で今の募集を見る](https://sumai.kachitori.com/)
+- [都営住宅やURの募集をまとめて見られるサイト（公式の探し先と見られる範囲）](https://sumai.kachitori.com/guide/matome-sagasu.html)
 
 ### 公営住宅の申し込み時期をカレンダーで確かめる方法は？
 
