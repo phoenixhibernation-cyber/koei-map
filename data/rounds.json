@@ -197,7 +197,7 @@
    "kind": "先着順・公社窓口で申込",
    "anytime": false,
    "url": "https://www.yokohama-kousya.or.jp/municipal/about.php",
-   "note": "定期募集で応募がなかった住宅を先着順で受付（公社窓口のみ）。住戸一覧は公式ページのPDF（毎週水曜更新）で確認。令和8年12月1日更新。現在、単身向住戸なし",
+   "note": "定期募集で応募がなかった住宅を先着順で受付（公社窓口のみ）。住戸一覧は公式ページのPDF（毎週水曜更新）で確認。令和8年12月9日更新",
    "apply_from": "2026-08-27",
    "apply_to": "2026-12-28"
   },
@@ -210,7 +210,7 @@
    "apply_to": "2026-12-28",
    "anytime": false,
    "url": "https://www.saijk.or.jp/lookingfor/kenei/zuiji/",
-   "note": "空き住戸を先着順で受付。一覧は10月23日更新"
+   "note": "空き住戸を先着順で受付。一覧は12月10日更新"
   },
   {
    "id": "kanagawa-anytime-2026-10",
@@ -232,6 +232,17 @@
    "apply_to": "2026-12-21",
    "url": "https://www.saijk.or.jp/lookingfor/shiei/saitama/",
    "note": "年3回（原則4・8・12月の1日〜21日）。郵送またはWeb申込、公開抽選"
+  },
+  {
+   "id": "kawasaki-2026-12",
+   "operator": "kawasaki",
+   "label": "川崎市営住宅 12月定期募集（第3回）",
+   "kind": "抽選・郵送または持参・インターネット申込",
+   "apply_from": "2026-12-09",
+   "apply_to": "2026-12-18",
+   "url": "https://www.kawasaki-jk.or.jp/shiei/subpage/page4.php",
+   "note": "年4回（6・9・12・3月）。募集する住戸の一覧（募集住戸編）は申込期間中に公社のページに出る",
+   "lottery": "2027-02-09"
   },
   {
    "id": "ur-anytime",
@@ -268,17 +279,6 @@
    "anytime": true,
    "url": "https://www.kawasaki-jk.or.jp/shiei/subpage/page5.php",
    "note": "定期募集で応募がなかった住戸。一覧は毎週火曜に更新"
-  },
-  {
-   "id": "kawasaki-2026-12",
-   "operator": "kawasaki",
-   "label": "川崎市営住宅 12月定期募集（第3回）",
-   "kind": "抽選・郵送または持参・インターネット申込",
-   "apply_from": "2026-12-09",
-   "apply_to": "2026-12-18",
-   "url": "https://www.kawasaki-jk.or.jp/shiei/subpage/page4.php",
-   "note": "年4回（6・9・12・3月）。募集する住戸の一覧（募集住戸編）は申込期間中に公社のページに出る",
-   "lottery": "2027-02-09"
   },
   {
    "id": "chibacity-2027-01",
