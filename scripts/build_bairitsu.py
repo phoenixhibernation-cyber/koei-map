@@ -354,7 +354,7 @@ def build():
     h += f"""  <p class="crumb"><a href="/">カチトリ住まい</a> › 前回の倍率</p>
   <p class="pr-note">※このページにはプロモーション（広告）が含まれます</p>
   <div class="sheet">
-    <h1>都営住宅の倍率｜区・市ごとの「前回の倍率」一覧</h1>
+    <h1><span style="display:inline-block">都営住宅の前回の倍率</span><span style="display:inline-block">｜区・市ごとの一覧</span></h1>
     <p class="meta">データ {esc(data_date)} 時点 ／ 出どころ：{esc(round_label)}の募集案内（ページ末尾）</p>
     <div class="lead">
       <p>{lead1}</p>
@@ -363,7 +363,7 @@ def build():
     <div class="map-cta">
       <a class="btn" href="/">地図で今の募集を見る</a>
       <a class="btn ghost" href="/#calendar">カレンダーを見る</a>
-      <a class="btn ghost" href="/guide/toei-moushikomi.html">申し込み方（はじめての人向け）</a>
+      <a class="btn ghost" href="/guide/toei-moushikomi.html">申し込みガイド</a>
     </div>
     <ul class="summary">
       <li>倍率が低い区・市から順に並べた表（中央値）。区・市の名前を押すと、団地ごとの表に進めます</li>
