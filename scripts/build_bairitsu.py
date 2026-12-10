@@ -317,32 +317,59 @@ def build():
     chip_row = '<div class="chip-row">' + "".join(f'<a href="/bairitsu/{s["slug"]}.html">{esc(s["city"])}</a>' for s in sorted(stats, key=lambda s: -s["n"]) if s["page"]) + "</div>"
 
     # ---- 一覧ページ ----
-    title = "都営住宅の倍率｜区・市ごとの「前回の倍率」一覧と、当たりやすい団地の見つけ方"
-    desc_txt = f"都営住宅の「前回の倍率」を区・市ごとにまとめました（{round_label}の募集案内より、{len(rows)}件）。倍率の低い順・高い順、団地ごとの一覧、倍率の読み方。地図から今の募集にそのまま進めます。"
+    # 題・紹介文・冒頭2文は数字で言い切る（2026-12-10：「都営住宅 倍率」で表示はあるのに押されないため）。数字は全部データから出す
+    lo_c, hi_c = asc[0], desc[0]
+    med_txt = fmt_ratio(overall_med)
+    title = f"都営住宅の倍率｜都内の中央値{med_txt}倍・最低は{lo_c['city']}{fmt_ratio(lo_c['med'])}倍"
+    desc_txt = (f"都営住宅の前回の倍率は、都内全体の中央値で{med_txt}倍（{len(rows)}件）。区・市でいちばん低いのは{lo_c['city']}の{fmt_ratio(lo_c['med'])}倍、"
+                f"高いのは{hi_c['city']}の{fmt_ratio(hi_c['med'])}倍。{len(stats)}の区・市を倍率の低い順に並べ、団地ごとの表と倍率の読み方も載せました（{round_label}の募集案内より）。")
+    lead1 = f"<b>都営住宅の前回の倍率は、都内全体の中央値で{med_txt}倍です。</b>区・市で見ると、いちばん低いのは{esc(lo_c['city'])}の{fmt_ratio(lo_c['med'])}倍（{lo_c['n']}件）、いちばん高いのは{esc(hi_c['city'])}の{fmt_ratio(hi_c['med'])}倍（{hi_c['n']}件）でした。"
+    lead2 = f"数字は、{esc(round_label)}の募集案内に載っている各団地の「前回の倍率」{len(rows)}件をまとめたものです。同じ区・市でも団地で差が大きいので、下の表で団地ごとに見てください。"
+    n_pages = sum(1 for s_ in stats if s_["page"])
+    faq = [
+        ("都営住宅の倍率はどのくらいですか？",
+         f"前回の倍率は、都内全体の中央値で{med_txt}倍です（{round_label}の募集案内に載っている{len(rows)}件）。区・市で見ると、いちばん低いのは{lo_c['city']}の{fmt_ratio(lo_c['med'])}倍、いちばん高いのは{hi_c['city']}の{fmt_ratio(hi_c['med'])}倍でした。"),
+        ("倍率はどう読めばいいですか？",
+         "倍率＝申し込んだ人の数÷募集した戸数です。10倍なら、1戸に10人が申し込んだということです。1倍以下なら、申し込んだ人がほぼ全員当たった回です。"),
+        ("前回の倍率は、次の募集でも同じですか？",
+         "同じになるとは限りません。同じ団地でも、募集のたびに倍率は変わります。このページの数字は予想ではなく、過去の事実です。"),
+        ("区ごとの倍率は、どこで見られますか？",
+         f"このページの「区・市ごとの倍率（低い順）」の表で、{len(stats)}の区・市の中央値・最低・最高を見られます。倍率のある団地が{MIN_ROWS}件以上の{n_pages}の区・市は、名前を押すと団地ごとの表に進めます。"),
+    ]
+    faq_html = "\n".join(f"      <details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
     low = sorted(rows, key=lambda r: (r["ratio_prev"], -(r.get("units") or 0)))[:TOP_N]
     high = sorted(rows, key=lambda r: (-r["ratio_prev"], -(r.get("units") or 0)))[:TOP_N]
-    ld = json.dumps({"@context": "https://schema.org", "@type": "Dataset", "name": title, "description": desc_txt, "url": SITE + "/bairitsu/",
-                     "dateModified": data_date, "creator": {"@type": "Organization", "name": "カチトリ住まい"},
-                     "isBasedOn": official_urls}, ensure_ascii=False)
-    h = head(title, desc_txt, "/bairitsu/", f'<script type="application/ld+json">{ld}</script>\n')
+    ld_dataset = {"@context": "https://schema.org", "@type": "Dataset", "name": "都営住宅の前回の倍率（区・市ごと・団地ごと）", "description": desc_txt,
+                  "url": SITE + "/bairitsu/", "inLanguage": "ja", "dateModified": data_date, "spatialCoverage": {"@type": "Place", "name": "東京都"},
+                  "variableMeasured": "前回募集倍率", "creator": {"@type": "Organization", "name": "カチトリ住まい", "url": SITE},
+                  "isBasedOn": [{"@type": "CreativeWork", "name": f"{round_label}の募集案内", "url": u,
+                                 "publisher": {"@type": "Organization", "name": "東京都住宅供給公社"}} for u in official_urls]}
+    ld_crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "カチトリ住まい", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "前回の倍率", "item": SITE + "/bairitsu/"}]}
+    ld_faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld_dataset, ld_crumb, ld_faq))
+    h = head(title, desc_txt, "/bairitsu/", ld)
     h += f"""  <p class="crumb"><a href="/">カチトリ住まい</a> › 前回の倍率</p>
   <p class="pr-note">※このページにはプロモーション（広告）が含まれます</p>
   <div class="sheet">
     <h1>都営住宅の倍率｜区・市ごとの「前回の倍率」一覧</h1>
     <p class="meta">データ {esc(data_date)} 時点 ／ 出どころ：{esc(round_label)}の募集案内（ページ末尾）</p>
     <div class="lead">
-      <p>「どこなら当たりやすいの？」。都営住宅の申し込みで、いちばん多い迷いです。</p>
-      <p>答えは「団地ごとに大きく違う」です。このページでは、{esc(round_label)}の募集案内に載っている<b>各団地の「前回の倍率」{len(rows)}件</b>を、区・市ごとにまとめました。都内全体の中央値は <b>{fmt_ratio(overall_med)}倍</b>です。</p>
+      <p>{lead1}</p>
+      <p>{lead2}</p>
+    </div>
+    <div class="map-cta">
+      <a class="btn" href="/">地図で今の募集を見る</a>
+      <a class="btn ghost" href="/#calendar">カレンダーを見る</a>
+      <a class="btn ghost" href="/guide/toei-moushikomi.html">申し込み方（はじめての人向け）</a>
     </div>
     <ul class="summary">
       <li>倍率が低い区・市から順に並べた表（中央値）。区・市の名前を押すと、団地ごとの表に進めます</li>
       <li>都内全体で倍率が低かった団地・高かった団地、それぞれ{TOP_N}件</li>
       <li>数字は「前回」の結果。次の募集で同じになるとは限りません</li>
     </ul>
-    <div class="map-cta">
-      <a class="btn" href="/">地図で今の募集を見る</a>
-      <a class="btn ghost" href="/guide/toei-moushikomi.html">申し込み方（はじめての人向け）</a>
-    </div>
 
     <h2>区・市ごとの倍率（低い順）</h2>
     <p>中央値は「真ん中の団地の倍率」です。極端に高い団地が1つあっても引っ張られません。</p>
@@ -365,6 +392,11 @@ def build():
     <h2>区・市ごとのページ</h2>
     {chip_row}
     <p class="hint">倍率のある団地が{MIN_ROWS}件以上の区・市だけページがあります。ほかの区・市は上の表で見てください。</p>
+
+    <h2>よくある質問</h2>
+    <div class="faq">
+{faq_html}
+    </div>
     <div class="map-cta">
       <a class="btn" href="/">地図で今の募集を見る</a>
       <a class="btn ghost" href="/guide/toei-moushikomi.html">申し込み方（はじめての人向け）</a>
