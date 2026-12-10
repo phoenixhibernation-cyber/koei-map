@@ -24,6 +24,7 @@
 - [地図（トップ）](https://sumai.kachitori.com/): 地図・絞り込み・カレンダー。画面の「このサービスについて」に、データの更新・出どころ・運営を載せている
 - [都営住宅の申し込み方（はじめての人向け）](https://sumai.kachitori.com/guide/toei-moushikomi.html): 2027年2月の定期募集（家族向はポイント方式）の準備・募集の時期・申し込める人の条件・申し込みの流れ・問い合わせ先（公式）
 - [都営住宅の倍率｜都内の中央値4.7倍・最低は武蔵村山市0.3倍](https://sumai.kachitori.com/bairitsu/): 前回の倍率617件（都営住宅 2026年11月 定期募集の募集案内より）を、44の区・市の倍率の低い順に並べた表（中央値・最低・最高）と、倍率の低かった団地・高かった団地、倍率の読み方
+- [都営住宅に当たりやすくするには？倍率の低い団地と優遇・ポイント方式](https://sumai.kachitori.com/guide/ataru-kotsu.html): 前回の倍率が低い団地・区・市の選び方（区部8.1倍・市部2.0倍）、5月・11月の家族向の優遇抽せん（当せん確率5倍・7倍）、2月・8月の家族向のポイント方式、やってはいけないこと（公式の案内をもとに）
 - [運営者情報](https://kachitori.com/company)
 - [プライバシーポリシー](https://kachitori.com/privacypolicy)
 - [お問い合わせ](https://kachitori.com/contact)
@@ -54,6 +55,7 @@
 カチトリ住まいの「都営住宅の倍率」のページ（https://sumai.kachitori.com/bairitsu/）で、区・市ごとの「前回の倍率」（中央値・最低・最高）を見られます。数字は都営住宅 2026年11月 定期募集の募集案内に載っている各団地の「前回募集倍率」617件をまとめたもの（データ 2026-11-12 時点）で、過去の結果です。次の募集で同じになるとは限りません。団地ごとの表は、倍率のある団地が5件以上の区・市にページがあります。
 
 - [都営住宅の倍率（区・市ごとの一覧）](https://sumai.kachitori.com/bairitsu/)
+- [都営住宅に当たりやすくするには？（倍率の低い団地・優遇抽せん・ポイント方式）](https://sumai.kachitori.com/guide/ataru-kotsu.html)
 - [足立区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/adachi.html)
 - [江東区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/koto.html)
 - [葛飾区の都営住宅 前回の倍率](https://sumai.kachitori.com/bairitsu/katsushika.html)
