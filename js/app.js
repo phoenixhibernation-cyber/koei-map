@@ -6,7 +6,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const yen = (n) => (n == null ? "—" : n.toLocaleString("ja-JP"));
   const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
-  const VERSION = "2026-12-05a";   // 画面の「このサービスについて」に出す版。index.html の ?v= も同じにする
+  const VERSION = "2026-12-11a";   // 画面の「このサービスについて」に出す版。index.html の ?v= も同じにする
   console.log("カチトリ住まい", VERSION);
   const PAGE = 50;
   const DESKTOP = window.matchMedia("(min-width: 900px)");
@@ -257,16 +257,29 @@
     const params = new URLSearchParams(location.search);
     NOSAVE = params.has("e2e");
     if (params.get("round") && roundById.has(params.get("round"))) { F.round = params.get("round"); F.now = false; }
-    else if (params.get("city") && CITY_PREF.has(params.get("city"))) { F.prefs = new Set([CITY_PREF.get(params.get("city"))]); F.cities = new Set([params.get("city")]); }   // 倍率ページなどから「/?city=足立区」で開いたとき、その市区で絞る
+    else if (setCity(params.get("city") || hashCity())) {}   // 倍率ページなどから「/#city=足立区」（古いリンクは「/?city=足立区」）で開いたとき、その市区で絞る
     else if (!NOSAVE && restoreCond()) setTimeout(() => toast("前回の条件で表示しています（「条件を外す」で戻せます）"), 600);
     bindUI();
     apply();
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
   }
+  // 「#city=大田区」の市区名（2026-12-11：倍率ページのリンクを ?city= から #city= に。Google が別ページとして数えないように）
+  function hashCity() {
+    let h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch {}
+    return h.startsWith("city=") ? h.slice(5) : null;
+  }
+  function setCity(c) {
+    if (!c || !CITY_PREF.has(c)) return false;
+    F.prefs = new Set([CITY_PREF.get(c)]); F.cities = new Set([c]);
+    return true;
+  }
   // トップのまとめのリンク（/#calendar・/#guide-<運営元>）から、早見表やガイドを開く（2026-12-05）
-  function openFromHash() {
-    const h = decodeURIComponent(location.hash.slice(1));
+  function openFromHash(ev) {
+    let h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch {}
+    if (h.startsWith("city=")) { if (ev && setCity(hashCity())) apply(); return; }   // 開いたあとに #city= が変わったときも絞り直す
     if (h === "calendar") openPage("pageCal");
     else if (h.startsWith("guide-") && OPS[h.slice(6)]) openGuide(h.slice(6));
     else return;

@@ -435,7 +435,7 @@ def build():
       <p>{s['n']}件のうち、1倍以下（申し込んだ人がほぼ当たった）は {ones}件、3倍以下は {under3}件でした。</p>
     </div>
     <div class="map-cta">
-      <a class="btn" href="/?city={esc(city)}">地図で{esc(city)}の今の募集を見る</a>
+      <a class="btn" href="/#city={esc(city)}">地図で{esc(city)}の今の募集を見る</a>
       <a class="btn ghost" href="/guide/toei-moushikomi.html">申し込み方（はじめての人向け）</a>
     </div>
 
@@ -452,7 +452,7 @@ def build():
     <h2>ほかの区・市と比べる</h2>
     {city_table(asc, me=city)}
     <div class="map-cta">
-      <a class="btn" href="/?city={esc(city)}">地図で{esc(city)}の今の募集を見る</a>
+      <a class="btn" href="/#city={esc(city)}">地図で{esc(city)}の今の募集を見る</a>
       <a class="btn ghost" href="/bairitsu/">区・市ごとの一覧に戻る</a>
     </div>
     {sources_block(official_urls, data_date, round_label)}
