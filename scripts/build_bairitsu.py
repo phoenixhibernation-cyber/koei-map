@@ -12,7 +12,8 @@
 募集が終わると listings.json から都営の行が消えるので、倍率のある行は data/bairitsu_rows.json に控えておき、
 listings.json に無いときは控えでページを作る（ページが消えないように）。
 区・市ごとのページには、その区・市だけの事実（いま申し込める募集・倍率が低かった区分と間取り・近くの区・市）を足す（2026-12-08）。
-sitemap.xml の lastmod は、ページの中身が変わったときだけ今日にする（変わらなければ前の日付のまま）。
+sitemap.xml の lastmod は、ページの中身が変わったときだけ今日にする（変わらなければ前の日付のまま。版の ?v= だけの違いは数えない）。
+23区のページには、倍率の表のあとに「区営・区立住宅」の欄を出す（2026-12-12）。中身は data/kuei.json（区の公式ページで確かめた呼び名・リンク・募集の時期と出どころ）。
 """
 from __future__ import annotations
 import json, html, pathlib, statistics, datetime, re, glob, sys
@@ -249,6 +250,23 @@ def low_sentence(city: str, rs: list) -> str:
     return f'<p class="city-low">{esc(city)}で前回の倍率がいちばん低かった間取りは、{lay}でした{allcat}。</p>'
 
 
+def kuei_block(city: str, kuei: dict) -> str:
+    """その区が自分で募集する住宅（区営・区立など）の欄。data/kuei.json に無い区は出さない（推測で書かない）。"""
+    k = kuei.get(city)
+    if not k:
+        return ""
+    when = f'<p>募集の時期（区の案内より）：{esc(k["when"])}。</p>' if k.get("when") else ""
+    links = "".join(f'<li><a href="{esc(l["url"])}" target="_blank" rel="noopener">{esc(l["label"])}</a></li>' for l in k["links"])
+    return f"""
+    <section class="city-kuei">
+      <h2>{esc(k["heading"])}</h2>
+      <p>{esc(city)}が自分で募集する住宅は、<b>{esc(k["kinds"])}</b>です。</p>
+      {when}
+      <ul class="kuei-links">{links}</ul>
+      <p class="hint">区営・区立の倍率は区の発表を見てください。このサイトの倍率は都営住宅のものです。</p>
+    </section>"""
+
+
 def near_block(city: str, stats_by_city: dict) -> str:
     links = []
     for c in NEAR.get(city, []):
@@ -266,6 +284,8 @@ def build():
     data = json.loads((ROOT / "data" / "listings.json").read_text(encoding="utf-8"))
     rounds = json.loads((ROOT / "data" / "rounds.json").read_text(encoding="utf-8"))
     site = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
+    kuei_path = ROOT / "data" / "kuei.json"
+    kuei = json.loads(kuei_path.read_text(encoding="utf-8"))["wards"] if kuei_path.exists() else {}
     global VER
     VER = re.sub(r"[^0-9a-z]", "", site.get("version", ""))   # 2026-11-14b → 20261114b（index.html の ?v= と同じ）
     rows, data_date, round_label = load_rows(data, rounds)
@@ -419,6 +439,8 @@ def build():
         title = f"{city}の都営住宅の倍率｜前回の中央値{fmt_ratio(s['med'])}倍・{s['n']}件を低い順に（最低{fmt_ratio(s['lo'])}倍）"
         desc_txt = (f"{city}の都営住宅、前回の倍率は{s['n']}件で中央値{fmt_ratio(s['med'])}倍（{len(stats)}の区・市で低い方から{asc.index(s) + 1}番目）。"
                     f"最低は{rs[0]['name']}の{fmt_ratio(rs[0]['ratio_prev'])}倍。いま申し込める募集と、{'・'.join(near_names[:2])}など近くの倍率も。")
+        if city in kuei:
+            desc_txt += "区営・区立住宅は区の案内へのリンクつき。"
         path = f"/bairitsu/{s['slug']}.html"
         ld = json.dumps({"@context": "https://schema.org", "@type": "Dataset", "name": title, "description": desc_txt, "url": SITE + path,
                          "dateModified": data_date, "creator": {"@type": "Organization", "name": "カチトリ住まい"}, "isBasedOn": official_urls}, ensure_ascii=False)
@@ -442,7 +464,7 @@ def build():
     <h2>{esc(city)}の団地ごとの前回の倍率（低い順）</h2>
     {listing_table(rs)}
     <p class="hint">家賃は一番安い額です（世帯の収入で変わります）。戸数は今回の募集戸数、倍率は前回の募集のものです。</p>
-    {low_sentence(city, rs)}
+    {low_sentence(city, rs)}{kuei_block(city, kuei)}
     {now_block(city, data, rounds, today)}
     {reading_block()}
     {cards_block(city)}
@@ -471,11 +493,14 @@ def build():
         if old not in keep:
             old.unlink()
     changed = set()
+    no_ver = lambda t: re.sub(r"\?v=[0-9a-z]+", "", t)
     for path, body in written.items():
         f = file_of(path)
-        if not f.exists() or f.read_text(encoding="utf-8") != body:
+        old_body = f.read_text(encoding="utf-8") if f.exists() else None
+        if old_body != body:
             f.write_text(body, encoding="utf-8")
-            changed.add(path)
+            if old_body is None or no_ver(old_body) != no_ver(body):
+                changed.add(path)   # 版の ?v= だけが違うときは lastmod を変えない
     sm_path = ROOT / "sitemap.xml"
     prev_lm = dict(re.findall(r"<loc>" + re.escape(SITE) + r"([^<]*)</loc>\s*<lastmod>([^<]*)</lastmod>", sm_path.read_text(encoding="utf-8"))) if sm_path.exists() else {}
     lm = lambda p: today if (p in changed or p not in prev_lm) else prev_lm[p]

@@ -1,0 +1,125 @@
+{
+ "_about": "23区の倍率ページに出す「区営・区立住宅」の欄の中身（2026-12-12）。呼び名・リンク先・募集の時期は、その区の公式サイトで確かめたことだけ書く。when は公式ページに書いてある時期だけ（無ければ空にして書かない）。sources は確かめた公式ページと日付。確かめられない区はここに入れない（欄を出さない）。",
+ "wards": {
+  "荒川区": {
+   "heading": "荒川区の区営住宅（高齢者用）",
+   "kinds": "高齢者用区営住宅（65歳以上の方などが対象）",
+   "when": "毎年9月ごろに「空き室待ち登録者」を募集し、空き室が出たら登録順に入居します",
+   "links": [
+    {"label": "荒川区の公式の案内（高齢者用区営住宅）", "url": "https://www.city.arakawa.tokyo.jp/a026/koureishairyou/sumai/kueijyutaku.html"},
+    {"label": "荒川区の公的な賃貸住宅（区民住宅など）", "url": "https://www.city.arakawa.tokyo.jp/seikatsu/sumai/koueijuutaku/index.html"}
+   ],
+   "sources": [
+    {"url": "https://www.city.arakawa.tokyo.jp/a026/koureishairyou/sumai/kueijyutaku.html", "title": "高齢者用区営住宅／荒川区公式サイト（更新日 2026年7月9日）", "checked": "2026-12-12"},
+    {"url": "https://www.city.arakawa.tokyo.jp/seikatsu/sumai/koueijuutaku/index.html", "title": "公的な賃貸住宅／荒川区公式サイト（区民住宅・高齢者用区営住宅の一覧）", "checked": "2026-12-12"}
+   ]
+  },
+  "足立区": {
+   "heading": "足立区の区営住宅",
+   "kinds": "区営住宅",
+   "when": "5月下旬・11月下旬に募集を予定（すべて抽せん）",
+   "links": [{"label": "足立区の公式の案内（都営住宅・区営住宅について）", "url": "https://www.city.adachi.tokyo.jp/juutaku/machi/jutaku/kuejutaku.html"}],
+   "sources": [{"url": "https://www.city.adachi.tokyo.jp/juutaku/machi/jutaku/kuejutaku.html", "title": "都営住宅・区営住宅について｜足立区（更新日 2026年11月28日）", "checked": "2026-12-12"}]
+  },
+  "江戸川区": {
+   "heading": "江戸川区の区営住宅",
+   "kinds": "区営住宅（全65戸。都から移った小さな住宅）",
+   "when": "空き家が出たときに、都営住宅（区の地元割当）の募集（5月上旬・11月上旬）と同時に募集します",
+   "links": [{"label": "江戸川区の公式の案内（都営・区営住宅）", "url": "https://www.city.edogawa.tokyo.jp/e039/kurashi/sumai/kotekijutaku/toei.html"}],
+   "sources": [{"url": "https://www.city.edogawa.tokyo.jp/e039/kurashi/sumai/kotekijutaku/toei.html", "title": "都営・区営住宅 江戸川区ホームページ", "checked": "2026-12-12"}]
+  },
+  "板橋区": {
+   "heading": "板橋区の区営住宅",
+   "kinds": "区営住宅（ほかに改良住宅・区立高齢者住宅）",
+   "when": "5月下旬（特定区営住宅は2月下旬）に抽せんで募集。毎年募集があるとは限りません",
+   "links": [{"label": "板橋区の公式の案内（区管理住宅・公的住宅の募集）", "url": "https://www.city.itabashi.tokyo.jp/tetsuduki/sumai/moushikomi/1002086.html"}],
+   "sources": [{"url": "https://www.city.itabashi.tokyo.jp/tetsuduki/sumai/moushikomi/1002086.html", "title": "区管理住宅のご案内、各公的住宅の募集について｜板橋区公式ホームページ（更新日 2026年9月29日）", "checked": "2026-12-12"}]
+  },
+  "葛飾区": {
+   "heading": "葛飾区の区営住宅",
+   "kinds": "区営住宅",
+   "when": "空き室が出たときに、5月上旬・11月上旬の年2回募集します",
+   "links": [{"label": "葛飾区の公式の案内（区営住宅の募集概要）", "url": "https://www.city.katsushika.lg.jp/kurashi/1003399/1030172/1003425.html"}],
+   "sources": [{"url": "https://www.city.katsushika.lg.jp/kurashi/1003399/1030172/1003425.html", "title": "区営住宅の募集概要｜葛飾区公式サイト（更新日 令和7年4月4日）", "checked": "2026-12-12"}]
+  },
+  "北区": {
+   "heading": "北区の区営住宅",
+   "kinds": "区営住宅",
+   "when": "",
+   "links": [{"label": "北区の公式の案内（区営住宅）", "url": "https://www.city.kita.lg.jp/living/housing/1018234/1009213/index.html"}],
+   "sources": [{"url": "https://www.city.kita.lg.jp/living/housing/1018234/1009213/index.html", "title": "区営住宅｜東京都北区（所得基準・区営住宅一覧へのリンク。募集の時期の記載なし）", "checked": "2026-12-12"}]
+  },
+  "江東区": {
+   "heading": "江東区の区営住宅",
+   "kinds": "区営住宅",
+   "when": "6月上旬・12月上旬（家族向・単身者向。対象の住宅が無い回は募集しないことがあります）",
+   "links": [{"label": "江東区の公式の案内（区営住宅について）", "url": "https://www.city.koto.lg.jp/391101/kurashi/sumai/moshikomi/kue/7236.html"}],
+   "sources": [{"url": "https://www.city.koto.lg.jp/391101/kurashi/sumai/moshikomi/kue/7236.html", "title": "区営住宅について｜江東区", "checked": "2026-12-12"}]
+  },
+  "港区": {
+   "heading": "港区の区営・区立住宅",
+   "kinds": "区民向け住宅（区営住宅・区立住宅・特定公共賃貸住宅など）",
+   "when": "おおまかに3月上旬・6月上旬・12月上旬ごろ",
+   "links": [{"label": "港区の公式の案内（区民向け住宅）", "url": "https://www.city.minato.tokyo.jp/jutakukanri/kankyo-machi/sumai/kotekijutaku.html"}],
+   "sources": [
+    {"url": "https://www.city.minato.tokyo.jp/jutakukanri/kankyo-machi/sumai/kotekijutaku.html", "title": "港区ホームページ／区民向け住宅（区営・区立・特定公共賃貸・地域優良賃貸）", "checked": "2026-12-12"},
+    {"url": "https://www.city.minato.tokyo.jp/jutakukanri/kuse/kocho/faq/sumai/044.html", "title": "港区ホームページ／特定公共賃貸住宅や区立住宅の募集時期、方法について知りたい。（募集時期 3月上旬・6月上旬・12月上旬頃）", "checked": "2026-12-12"}
+   ]
+  },
+  "練馬区": {
+   "heading": "練馬区の区営住宅",
+   "kinds": "練馬区営住宅",
+   "when": "住宅の空き状況により、5月下旬に募集します",
+   "links": [{"label": "練馬区の公式の案内（練馬区営住宅）", "url": "https://www.city.nerima.tokyo.jp/kurashi/sumai/jutakufukushi/kueijyuutaku.html"}],
+   "sources": [
+    {"url": "https://www.city.nerima.tokyo.jp/kurashi/sumai/jutakufukushi/kueijyuutaku.html", "title": "練馬区営住宅：練馬区公式ホームページ", "checked": "2026-12-12"},
+    {"url": "https://www.city.nerima.tokyo.jp/kurashi/sumai/jutakufukushi/boshu/index.html", "title": "募集案内：練馬区公式ホームページ（令和8年5月練馬区営住宅募集など）", "checked": "2026-12-12"}
+   ]
+  },
+  "大田区": {
+   "heading": "大田区の区営住宅",
+   "kinds": "区営住宅",
+   "when": "11月上旬に空き家募集（年1回）",
+   "links": [{"label": "大田区の公式の案内（区営住宅）", "url": "https://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/sumai/kuei/kuei_jutaku.html"}],
+   "sources": [
+    {"url": "https://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/sumai/kuei/kuei_jutaku.html", "title": "大田区ホームページ：区営住宅（更新日 2026年12月10日）", "checked": "2026-12-12"},
+    {"url": "https://www.city.ota.tokyo.jp/faq/bunya/sumai/kueijyuutaku.html", "title": "大田区ホームページ：区営住宅について（よくある質問。11月上旬に空き家募集・年1回）", "checked": "2026-12-12"}
+   ]
+  },
+  "世田谷区": {
+   "heading": "世田谷区の区営住宅",
+   "kinds": "区営住宅",
+   "when": "年2回（6月・11月）。次回は2027年6月の予定",
+   "links": [{"label": "世田谷区の公式の案内（公的住宅の募集）", "url": "https://www.city.setagaya.lg.jp/02054/3723.html"}],
+   "sources": [{"url": "https://www.city.setagaya.lg.jp/02054/3723.html", "title": "公的住宅に関する募集について | 世田谷区公式ホームページ（最終更新日 2026年11月26日。区営住宅：年2回（6月・11月）公募・次回は令和9年6月の予定）", "checked": "2026-12-12"}]
+  },
+  "品川区": {
+   "heading": "品川区の区営住宅",
+   "kinds": "区営住宅（都から移った小さな住宅）",
+   "when": "空き室の分だけ、7月と1月に募集。次回は2027年1月中旬の予定",
+   "links": [{"label": "品川区の公式の案内（区営住宅への入居案内）", "url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1004280/1004272/1004273.html"}],
+   "sources": [{"url": "https://www.city.shinagawa.tokyo.jp/kurashi/sumai/1004280/1004272/1004273.html", "title": "区営住宅への入居案内｜品川区公式ウェブサイト（更新日 2026年12月7日。第2回 令和9年1月中旬（予定））", "checked": "2026-12-12"}]
+  },
+  "新宿区": {
+   "heading": "新宿区の区営住宅",
+   "kinds": "区営住宅",
+   "when": "例年2回（5月・11月）",
+   "links": [{"label": "新宿区の公式の案内（区営住宅）", "url": "https://www.city.shinjuku.lg.jp/seikatsu/file07_01_00001.html"}],
+   "sources": [{"url": "https://www.city.shinjuku.lg.jp/seikatsu/file07_01_00001.html", "title": "区営住宅：新宿区（募集は例年2回（5月、11月）実施予定）", "checked": "2026-12-12"}]
+  },
+  "杉並区": {
+   "heading": "杉並区の区営住宅",
+   "kinds": "区営住宅",
+   "when": "毎年7月上旬に「空き室待ち登録者」を募集し、空き室が出たら登録順に入居します",
+   "links": [{"label": "杉並区の公式の案内（区営住宅・都営住宅）", "url": "https://www.city.suginami.tokyo.jp/s093/1852.html"}],
+   "sources": [{"url": "https://www.city.suginami.tokyo.jp/s093/1852.html", "title": "区営住宅・都営住宅｜杉並区公式ホームページ", "checked": "2026-12-12"}]
+  },
+  "墨田区": {
+   "heading": "墨田区の区営住宅",
+   "kinds": "区営住宅",
+   "when": "毎年7月ごろ（募集の期間は1週間ほど）",
+   "links": [{"label": "墨田区の公式の案内（区営住宅）", "url": "https://www.city.sumida.lg.jp/kurashi/zyuutaku/sumai_osagasi/juutaku_ichiran/tab03000201512031147.html"}],
+   "sources": [{"url": "https://www.city.sumida.lg.jp/kurashi/zyuutaku/sumai_osagasi/juutaku_ichiran/tab03000201512031147.html", "title": "区営住宅 墨田区公式ホームページ（更新日 2026年1月27日）", "checked": "2026-12-12"}]
+  }
+ }
+}
