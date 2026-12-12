@@ -88,6 +88,7 @@ def head(title: str, desc: str, path: str, extra_ld: str = "") -> str:
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(url)}">
+<script>/* 旧URL（github.io の写し）から同じページの新しいURLへ */if(/github\\.io$/.test(location.hostname))location.replace("https://sumai.kachitori.com"+location.pathname.replace(/^\\/koei-map/,"")+location.search+location.hash);</script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -493,7 +494,8 @@ def build():
         if old not in keep:
             old.unlink()
     changed = set()
-    no_ver = lambda t: re.sub(r"\?v=[0-9a-z]+", "", t)
+    # 版の ?v= と、github.io の写しから飛ばす1行（2026-12-12 足した・中身ではない）は、中身の違いに数えない
+    no_ver = lambda t: re.sub(r"<script>/\* 旧URL（github\.io の写し）.*?</script>\n", "", re.sub(r"\?v=[0-9a-z]+", "", t))
     for path, body in written.items():
         f = file_of(path)
         old_body = f.read_text(encoding="utf-8") if f.exists() else None
