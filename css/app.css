@@ -435,6 +435,14 @@ button { cursor: pointer; }
 .home-links { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 4px; }
 .home-links a { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 13.5px; }
 .home-links a::after { content: " ›"; }
+/* トップの「カチトリ住まいでわかること」と「よくある質問」（2026-12-13） */
+.home-know { list-style: none; margin: 8px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.home-know li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.home-know p { margin: 0 0 6px; }
+.home-go { display: inline-block; font-weight: 600; font-size: 13.5px; }
+.home-go::after { content: " ›"; }
+.home h3 { margin: 14px 0 4px; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.home-faq p { margin: 0 0 4px; }
 .home-tbl-wrap { overflow-x: auto; }
 .home-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 13px; }
 .home-tbl th, .home-tbl td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; vertical-align: top; }

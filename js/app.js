@@ -6,7 +6,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const yen = (n) => (n == null ? "—" : n.toLocaleString("ja-JP"));
   const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
-  const VERSION = "2026-12-12a";   // 画面の「このサービスについて」に出す版。index.html の ?v= も同じにする
+  const VERSION = "2026-12-13a";   // 画面の「このサービスについて」に出す版。index.html の ?v= も同じにする
   console.log("カチトリ住まい", VERSION);
   const PAGE = 50;
   const DESKTOP = window.matchMedia("(min-width: 900px)");
@@ -275,12 +275,13 @@
     F.prefs = new Set([CITY_PREF.get(c)]); F.cities = new Set([c]);
     return true;
   }
-  // トップのまとめのリンク（/#calendar・/#guide-<運営元>）から、早見表やガイドを開く（2026-12-05）
+  // トップのまとめのリンク（/#calendar・/#filter・/#guide-<運営元>）から、早見表やガイドを開く（2026-12-05）
   function openFromHash(ev) {
     let h = location.hash.slice(1);
     try { h = decodeURIComponent(h); } catch {}
     if (h.startsWith("city=")) { if (ev && setCity(hashCity())) apply(); return; }   // 開いたあとに #city= が変わったときも絞り直す
     if (h === "calendar") openPage("pageCal");
+    else if (h === "filter") openFilter();   // トップの「よくある質問」から絞り込みを開く（2026-12-13）
     else if (h.startsWith("guide-") && OPS[h.slice(6)]) openGuide(h.slice(6));
     else return;
     history.replaceState(null, "", location.pathname + location.search);   // 閉じたあと、同じリンクをもう一度押しても開くように
