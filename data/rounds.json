@@ -234,17 +234,6 @@
    "note": "年3回（原則4・8・12月の1日〜21日）。郵送またはWeb申込、公開抽選"
   },
   {
-   "id": "kawasaki-2026-12",
-   "operator": "kawasaki",
-   "label": "川崎市営住宅 12月定期募集（第3回）",
-   "kind": "抽選・郵送または持参・インターネット申込",
-   "apply_from": "2026-12-09",
-   "apply_to": "2026-12-18",
-   "url": "https://www.kawasaki-jk.or.jp/shiei/subpage/page4.php",
-   "note": "年4回（6・9・12・3月）。募集する住戸の一覧（募集住戸編）は申込期間中に公社のページに出る",
-   "lottery": "2027-02-09"
-  },
-  {
    "id": "ur-anytime",
    "operator": "ur",
    "label": "UR賃貸住宅 空き部屋（1都3県）",
